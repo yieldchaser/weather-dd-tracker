@@ -3,8 +3,7 @@
   "run_date": "20261127",
   "cycle": "12",
   "field": "TMP:2 m above ground (byte-range extracted)",
-  "forecast_hours": [],
-  "skipped_hours": [
+  "forecast_hours": [
     0,
     6,
     12,
@@ -46,7 +45,6 @@
     228,
     234,
     240,
-    246,
     252,
     258,
     264,
@@ -67,5 +65,8 @@
     354,
     360
   ],
-  "created_utc": "2026-11-28T18:32:51.842802+00:00"
+  "skipped_hours": [
+    246
+  ],
+  "created_utc": "2026-11-28T19:33:36.339683+00:00"
 }
