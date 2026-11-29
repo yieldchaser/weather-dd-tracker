@@ -32,7 +32,9 @@ session = get_session()
 BASE_URL = "https://nomads.ncep.noaa.gov/pub/data/nccf/com/aigfs/prod"
 OUTPUT_DIR = "data/aigfs_grib"
 
-FORECAST_HOURS = list(range(0, 361, 6))   # 0h to 360h (15 days), 6-hourly steps
+# 0-348 h every 6 h: the files at f354/f360 carry no 2 m temperature, so a
+# completeness test on f360 never passed and every run was re-downloaded
+FORECAST_HOURS = list(range(0, 349, 6))
 CYCLES = ["18", "12", "06", "00"]               # order of preference
 T2M_PATTERN = re.compile(r"TMP:2 m above ground")
 

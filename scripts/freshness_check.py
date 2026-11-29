@@ -24,7 +24,7 @@ MODEL_MAX_AGE_H = {
     "ECMWF": 30, "ECMWF_ENS": 24, "ECMWF_AIFS": 24, "AIFS_ENS": 24,
     "CMC_ENS": 36, "UKMO_ENS": 24, "ICON": 24,
     "GOOGLE_WN2": 36, "GOOGLE_WN3": 24, "AIGEFS": 30,
-    "AIGFS": 48, "HGEFS": 48, "GEFS_35D": 54, "EC46": 54,
+    "AIGFS": 18, "HGEFS": 18, "GEFS_35D": 54, "EC46": 54,
 }
 
 # JSON feeds: (path, timestamp key, max age hours)

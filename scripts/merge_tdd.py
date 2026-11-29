@@ -21,6 +21,8 @@ def load_all():
         "data/ec46/*_tdd.csv",
         "data/aigfs/*_tdd.csv",
         "data/hgefs/*_tdd.csv",
+        "data/aigfs_grib/*_tdd.csv",
+        "data/hgefs_grib/*_tdd.csv",
         "data/nbm/*_tdd.csv",
         "data/hrrr/*_tdd.csv",
         "data/nam/*_tdd.csv",
