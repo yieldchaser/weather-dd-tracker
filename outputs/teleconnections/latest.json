@@ -1,44 +1,42 @@
 {
-  "timestamp": "2026-11-29T11:22:48.917078Z",
-  "ao": 0.618,
-  "nao": 1.322,
-  "pna": 1.48,
-  "epo": -0.165,
+  "timestamp": "2026-11-29T14:13:03.170372Z",
+  "ao": 0.737,
+  "nao": 1.153,
+  "pna": 1.59,
+  "epo": null,
   "composite_score": 43,
   "as_of": {
-    "AO": "2026-11-26",
-    "NAO": "2026-11-26",
-    "PNA": "2026-11-26",
-    "EPO": "2026-11-28"
+    "AO": "2026-11-27",
+    "NAO": "2026-11-27",
+    "PNA": "2026-11-27"
   },
   "stale_indices": [],
   "sources": {
     "AO": "NOAA",
     "NAO": "NOAA",
-    "PNA": "NOAA",
-    "EPO": "GFS analysis, calibrated to PSL (r=-0.87); PSL feed last 2026-11-16"
+    "PNA": "NOAA"
   },
   "analogs": [
     {
-      "year": 1992,
-      "distance": 1.96,
-      "window": "Nov 30\u2013Jan 28",
-      "next30_hdd_anomaly": 1.5,
-      "next31_60_hdd_anomaly": -3.0
-    },
-    {
       "year": 2004,
-      "distance": 2.0,
+      "distance": 1.74,
       "window": "Nov 30\u2013Jan 28",
       "next30_hdd_anomaly": 1.6,
       "next31_60_hdd_anomaly": -0.6
     },
     {
-      "year": 1993,
-      "distance": 2.13,
+      "year": 1992,
+      "distance": 1.76,
       "window": "Nov 30\u2013Jan 28",
-      "next30_hdd_anomaly": 0.7,
-      "next31_60_hdd_anomaly": 7.8
+      "next30_hdd_anomaly": 1.5,
+      "next31_60_hdd_anomaly": -3.0
+    },
+    {
+      "year": 2015,
+      "distance": 1.81,
+      "window": "Nov 30\u2013Jan 28",
+      "next30_hdd_anomaly": -9.1,
+      "next31_60_hdd_anomaly": 0.6
     }
   ],
   "mjo": {
@@ -450,10 +448,9 @@
     ]
   },
   "change_7d": {
-    "ao": 0.33,
-    "nao": 1.042,
-    "pna": 0.79,
-    "epo": 0.295
+    "ao": 0.498,
+    "nao": 1.059,
+    "pna": 0.706
   },
   "status": "success"
 }
