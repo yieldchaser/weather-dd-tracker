@@ -585,6 +585,11 @@ _MODELS = [
     ("HRRR",       "data/hrrr",       "generic",     {"prefix": "hrrr."}),
     ("NAM",        "data/nam",        "generic",     {"prefix": "nam."}),
     ("RRFS",       "data/rrfs",       "generic",     {"prefix": "rrfs."}),   # NAM successor (Nov 2026)
+    # NOAA AI models from their NOMADS GRIBs (all four cycles). Their numbers
+    # used to come only from Open-Meteo's single-runs API, which serves 00z
+    # alone and began rejecting HGEFS (HTTP 400) on 2026-11-28, freezing both.
+    ("AIGFS",      "data/aigfs_grib", "generic",     {"prefix": "aigfs."}),
+    ("HGEFS",      "data/hgefs_grib", "generic",     {"prefix": "hgefs."}),
     ("GEFS",       "data/gefs",       "generic",     {}),
     ("ICON",       "data/icon",       "generic",     {}),
     ("CMC_ENS",    "data/cmc_ens",    "external",    {}),
@@ -596,6 +601,15 @@ _MODELS = [
     ("EC46",       "data/ec46",       "external",    {}),
     ("GEFS_35D",   "data/gefs_subseasonal", "external", {}),
 ]
+
+def _stored_runs(model):
+    try:
+        _sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        from run_store import stored_runs
+        return stored_runs(model)
+    except Exception:
+        return frozenset()
+
 
 def process_all():
     weights, w_lats, w_lons = load_weights()
@@ -612,6 +626,8 @@ def process_all():
             out = Path(folder) / f"{run_id}_tdd.csv"
             if out.exists():
                 continue  # already computed this run
+            if model in ("AIGFS", "HGEFS") and run_id in _stored_runs(model):
+                continue  # already stored from Open-Meteo; one method per run
             print(f"\nProcessing: {run_id} ({model})")
             if proc == "ecmwf":
                 df = process_ecmwf(run_path, weights, w_lats, w_lons)
