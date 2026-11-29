@@ -46,7 +46,19 @@ def ensure_dir(path):
     os.makedirs(path, exist_ok=True)
 
 
+# NOMADS refuses clients that exceed ~120 requests/minute. AIGFS, HGEFS and
+# RRFS (NOMADS-only) run side by side, so each paces itself to ~50/minute;
+# unpaced, one fetcher's burst made the next one's checks fail ("no remote run").
+_PACE_S = 1.2
+
+
+def _pace():
+    import time as _t
+    _t.sleep(_PACE_S)
+
+
 def url_exists(url, timeout=15):
+    _pace()
     try:
         r = session.head(url, timeout=timeout)
         return r.status_code == 200
@@ -87,6 +99,7 @@ def find_latest_available_runs(max_runs=3):
 
 
 def fetch_idx(idx_url, timeout=15):
+    _pace()
     r = session.get(idx_url, timeout=timeout)
     r.raise_for_status()
     return r.text
@@ -108,6 +121,7 @@ def parse_t2m_byte_range(idx_text):
 
 
 def download_byte_range(url, start_byte, end_byte, output_path, timeout=30):
+    _pace()
     headers = {}
     if end_byte is not None:
         headers["Range"] = f"bytes={start_byte}-{end_byte}"
@@ -131,7 +145,7 @@ def fetch_latest_aigfs():
     ensure_dir(OUTPUT_DIR)
     try:
         from run_store import plan as _plan_runs
-        available_runs = _plan_runs(find_latest_available_runs(max_runs=8), "AIGFS", keep_latest=3)
+        available_runs = _plan_runs(find_latest_available_runs(max_runs=8), "AIGFS", keep_latest=2)   # newest 2 for TDD + change maps
     except Exception as e:
         print(f"Error finding runs: {e}")
         return

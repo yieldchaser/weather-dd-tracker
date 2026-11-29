@@ -43,7 +43,7 @@ BASE_URL = "https://nomads.ncep.noaa.gov/pub/data/nccf/com/rrfs/prod"
 OUTPUT_DIR = "data/rrfs"
 CYCLES = ["18", "12", "06", "00"]
 FORECAST_HOURS = list(range(0, 85, 3))
-PACE_S = 0.6          # ~100 requests/min, under the NOMADS limit
+PACE_S = 1.2          # ~50 requests/min: AIGFS and HGEFS share the NOMADS limit
 T2M_PATTERN = re.compile(r":TMP:2 m above ground:")
 _LAST_PROBE = {}
 
