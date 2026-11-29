@@ -1,0 +1,31 @@
+name: probe-ai2
+on: push
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env: { PYTHONUNBUFFERED: '1' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -r requirements.txt
+      - run: (timeout 900 python scripts/fetch_aigfs_grib.py & timeout 900 python scripts/fetch_hgefs_grib.py & timeout 900 python scripts/fetch_rrfs.py & wait) 2>&1 | grep -E "Fetching|Skipping|complete|BACKFILL" | head -20
+      - run: |
+          python - <<'PY'
+          import os, sys
+          sys.path.insert(0, os.path.abspath('scripts'))
+          import compute_tdd as C
+          w, wl, wlo = C.load_weights()
+          for folder, pre in (("data/aigfs_grib","aigfs."),("data/hgefs_grib","hgefs.")):
+              for run in sorted(os.listdir(folder))[-4:]:
+                  p = os.path.join(folder, run)
+                  if not os.path.isdir(p): continue
+                  df = C.process_grib_files(p, w, wl, wlo, prefix=pre)
+                  print(folder, run, None if df is None else df[['date','mean_temp_gw','hdd_gw']].head(4).to_string(index=False))
+          import pandas as pd
+          m = pd.read_csv('outputs/tdd_master.csv')
+          for mod in ('AIGFS','HGEFS'):
+              r = m[(m.model==mod)&(m.run_id.astype(str)=='20261128_00')]
+              print('OM', mod, r[['date','mean_temp_gw','hdd_gw']].head(4).to_string(index=False))
+          PY
