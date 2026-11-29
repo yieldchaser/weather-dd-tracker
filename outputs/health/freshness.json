@@ -1,8 +1,11 @@
 {
  "script": "feed freshness",
- "status": "ok",
- "error": "",
- "stale": [],
- "fresh_count": 32,
- "timestamp": "2026-11-29T04:36:18.849791+00:00"
+ "status": "failed",
+ "error": "AIGFS 28/00z is 29h old (limit 18h); HGEFS 28/00z is 29h old (limit 18h)",
+ "stale": [
+  "AIGFS 28/00z is 29h old (limit 18h)",
+  "HGEFS 28/00z is 29h old (limit 18h)"
+ ],
+ "fresh_count": 30,
+ "timestamp": "2026-11-29T04:42:21.743169+00:00"
 }
