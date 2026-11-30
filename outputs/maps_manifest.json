@@ -2,6 +2,11 @@
     "AIFS_ENS": [
         {
             "latest": "20261130_00",
+            "file": "AIFS_ENS_anom_20261130_00.gif",
+            "kind": "anom"
+        },
+        {
+            "latest": "20261130_00",
             "file": "AIFS_ENS_shift_20261130_00_vs_20261129_12.gif",
             "kind": "shift",
             "previous": "20261129_12",
@@ -24,11 +29,6 @@
         {
             "latest": "20261129_18",
             "file": "AIFS_ENS_anom_20261129_18.gif",
-            "kind": "anom"
-        },
-        {
-            "latest": "20261129_12",
-            "file": "AIFS_ENS_anom_20261129_12.gif",
             "kind": "anom"
         },
         {
@@ -247,6 +247,32 @@
     ],
     "CMC_ENS": [
         {
+            "latest": "20261130_00",
+            "file": "CMC_ENS_anom_20261130_00.gif",
+            "kind": "anom"
+        },
+        {
+            "latest": "20261130_00",
+            "file": "CMC_ENS_shift_20261130_00_vs_20261129_12.gif",
+            "kind": "shift",
+            "previous": "20261129_12",
+            "hours": 12
+        },
+        {
+            "latest": "20261130_00",
+            "file": "CMC_ENS_shift_20261130_00_vs_20261129_00.gif",
+            "kind": "shift",
+            "previous": "20261129_00",
+            "hours": 24
+        },
+        {
+            "latest": "20261130_00",
+            "file": "CMC_ENS_shift_20261130_00_vs_20261128_12.gif",
+            "kind": "shift",
+            "previous": "20261128_12",
+            "hours": 36
+        },
+        {
             "latest": "20261129_12",
             "file": "CMC_ENS_anom_20261129_12.gif",
             "kind": "anom"
@@ -264,11 +290,6 @@
             "kind": "shift",
             "previous": "20261128_12",
             "hours": 24
-        },
-        {
-            "latest": "20261129_00",
-            "file": "CMC_ENS_anom_20261129_00.gif",
-            "kind": "anom"
         },
         {
             "latest": "20261129_00",
@@ -362,6 +383,18 @@
     ],
     "ECMWF": [
         {
+            "latest": "20261130_00",
+            "file": "ECMWF_anom_20261130_00.gif",
+            "kind": "anom"
+        },
+        {
+            "latest": "20261130_00",
+            "file": "ECMWF_shift_20261130_00_vs_20261129_12.gif",
+            "kind": "shift",
+            "previous": "20261129_12",
+            "hours": 12
+        },
+        {
             "latest": "20261129_12",
             "file": "ECMWF_anom_20261129_12.gif",
             "kind": "anom"
@@ -372,11 +405,6 @@
             "kind": "shift",
             "previous": "20261129_00",
             "hours": 12
-        },
-        {
-            "latest": "20261129_00",
-            "file": "ECMWF_anom_20261129_00.gif",
-            "kind": "anom"
         },
         {
             "latest": "20261129_00",
@@ -433,13 +461,6 @@
             "kind": "shift",
             "previous": "20261125_00",
             "hours": 12
-        },
-        {
-            "latest": "20261125_12",
-            "file": "ECMWF_shift_20261125_12_vs_20261124_12.gif",
-            "kind": "shift",
-            "previous": "20261124_12",
-            "hours": 24
         }
     ],
     "ECMWF_AIFS": [
@@ -525,6 +546,27 @@
         }
     ],
     "ECMWF_ENS": [
+        {
+            "latest": "20261130_00",
+            "file": "ECMWF_ENS_shift_20261130_00_vs_20261129_12.gif",
+            "kind": "shift",
+            "previous": "20261129_12",
+            "hours": 12
+        },
+        {
+            "latest": "20261130_00",
+            "file": "ECMWF_ENS_shift_20261130_00_vs_20261129_00.gif",
+            "kind": "shift",
+            "previous": "20261129_00",
+            "hours": 24
+        },
+        {
+            "latest": "20261130_00",
+            "file": "ECMWF_ENS_shift_20261130_00_vs_20261128_12.gif",
+            "kind": "shift",
+            "previous": "20261128_12",
+            "hours": 36
+        },
         {
             "latest": "20261129_12",
             "file": "ECMWF_ENS_anom_20261129_12.gif",
@@ -995,6 +1037,32 @@
     ],
     "HRRR": [
         {
+            "latest": "20261130_07",
+            "file": "HRRR_anom_20261130_07.gif",
+            "kind": "anom"
+        },
+        {
+            "latest": "20261130_07",
+            "file": "HRRR_shift_20261130_07_vs_20261130_06.gif",
+            "kind": "shift",
+            "previous": "20261130_06",
+            "hours": 1
+        },
+        {
+            "latest": "20261130_07",
+            "file": "HRRR_shift_20261130_07_vs_20261130_05.gif",
+            "kind": "shift",
+            "previous": "20261130_05",
+            "hours": 2
+        },
+        {
+            "latest": "20261130_07",
+            "file": "HRRR_shift_20261130_07_vs_20261130_04.gif",
+            "kind": "shift",
+            "previous": "20261130_04",
+            "hours": 3
+        },
+        {
             "latest": "20261130_06",
             "file": "HRRR_anom_20261130_06.gif",
             "kind": "anom"
@@ -1022,11 +1090,6 @@
         },
         {
             "latest": "20261130_05",
-            "file": "HRRR_anom_20261130_05.gif",
-            "kind": "anom"
-        },
-        {
-            "latest": "20261130_05",
             "file": "HRRR_shift_20261130_05_vs_20261130_04.gif",
             "kind": "shift",
             "previous": "20261130_04",
@@ -1051,27 +1114,6 @@
             "file": "HRRR_shift_20261130_02_vs_20261130_01.gif",
             "kind": "shift",
             "previous": "20261130_01",
-            "hours": 1
-        },
-        {
-            "latest": "20261130_02",
-            "file": "HRRR_shift_20261130_02_vs_20261130_00.gif",
-            "kind": "shift",
-            "previous": "20261130_00",
-            "hours": 2
-        },
-        {
-            "latest": "20261130_02",
-            "file": "HRRR_shift_20261130_02_vs_20261129_23.gif",
-            "kind": "shift",
-            "previous": "20261129_23",
-            "hours": 3
-        },
-        {
-            "latest": "20261130_01",
-            "file": "HRRR_shift_20261130_01_vs_20261130_00.gif",
-            "kind": "shift",
-            "previous": "20261130_00",
             "hours": 1
         }
     ],
