@@ -1,8 +1,11 @@
 {
  "script": "feed freshness",
- "status": "ok",
- "error": "",
- "stale": [],
- "fresh_count": 32,
- "timestamp": "2026-12-01T11:45:16.739584+00:00"
+ "status": "failed",
+ "error": "ICON 30/12z is 25h old (limit 24h); AIGEFS 30/06z is 31h old (limit 30h)",
+ "stale": [
+  "ICON 30/12z is 25h old (limit 24h)",
+  "AIGEFS 30/06z is 31h old (limit 30h)"
+ ],
+ "fresh_count": 30,
+ "timestamp": "2026-12-01T12:57:49.489213+00:00"
 }
