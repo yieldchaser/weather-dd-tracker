@@ -1,12 +1,11 @@
 {
  "script": "feed freshness",
  "status": "failed",
- "error": "ICON 30/12z is 55h old (limit 24h); AIGEFS 30/06z is 61h old (limit 30h); drought.json 35h old (limit 30h)",
+ "error": "AIGEFS 30/06z is 62h old (limit 30h); drought.json 36h old (limit 30h)",
  "stale": [
-  "ICON 30/12z is 55h old (limit 24h)",
-  "AIGEFS 30/06z is 61h old (limit 30h)",
-  "drought.json 35h old (limit 30h)"
+  "AIGEFS 30/06z is 62h old (limit 30h)",
+  "drought.json 36h old (limit 30h)"
  ],
- "fresh_count": 29,
- "timestamp": "2026-12-02T18:55:13.582941+00:00"
+ "fresh_count": 30,
+ "timestamp": "2026-12-02T19:47:28.126558+00:00"
 }
