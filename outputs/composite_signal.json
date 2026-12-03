@@ -1,6 +1,6 @@
 {
-  "timestamp": "2026-12-03T06:43:41.866Z",
-  "composite_score": -3.6,
+  "timestamp": "2026-12-03T07:45:46.526Z",
+  "composite_score": -2.35,
   "signal": "BEARISH",
   "horizon": "Subseasonal \u00b7 weeks 2-6 (teleconnections, regimes, wind trend, freeze risk)",
   "confidence": 80.0,
@@ -14,23 +14,23 @@
       "score": 0.0
     },
     {
-      "name": "Mild Pattern: Cold Locked North/West (Regime 4 (Polar Vortex))",
-      "score": -2.0
+      "name": "Mild East, Block Aloft, latent cold (Regime 1 (Arctic Block / Ridge East / Trough West))",
+      "score": -0.75
     }
   ],
   "stale_systems": [
     "wind (stale)"
   ],
   "tactical_signal": {
-    "score": -0.89,
+    "score": -0.91,
     "bias": "STRONG BEAR",
     "horizon": "Days 0-15 (model consensus vs normals)"
   },
   "agreement_pct": 100.0,
-  "divergence_note": "Aligned: 0-15 day consensus STRONG BEAR (-0.89) and weeks 2-6 composite BEARISH (-3.60) point the same way.",
+  "divergence_note": "Aligned: 0-15 day consensus STRONG BEAR (-0.91) and weeks 2-6 composite BEARISH (-2.35) point the same way.",
   "detail": {
     "bull_accumulator": 0.0,
-    "bear_accumulator": 3.6
+    "bear_accumulator": 2.35
   },
   "system_status": {
     "teleconnections_connected": true,
