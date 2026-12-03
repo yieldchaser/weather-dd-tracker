@@ -1,9 +1,9 @@
 {
-  "timestamp": "2026-12-03T07:45:46.526Z",
+  "timestamp": "2026-12-03T08:44:35.635Z",
   "composite_score": -2.35,
   "signal": "BEARISH",
   "horizon": "Subseasonal \u00b7 weeks 2-6 (teleconnections, regimes, wind trend, freeze risk)",
-  "confidence": 80.0,
+  "confidence": 100.0,
   "components": [
     {
       "name": "Teleconnections Warm Anomaly",
@@ -14,13 +14,15 @@
       "score": 0.0
     },
     {
+      "name": "Wind Generation Normal",
+      "score": 0.0
+    },
+    {
       "name": "Mild East, Block Aloft, latent cold (Regime 1 (Arctic Block / Ridge East / Trough West))",
       "score": -0.75
     }
   ],
-  "stale_systems": [
-    "wind (stale)"
-  ],
+  "stale_systems": [],
   "tactical_signal": {
     "score": -0.91,
     "bias": "STRONG BEAR",
@@ -36,7 +38,7 @@
     "teleconnections_connected": true,
     "freeze_connected": true,
     "sensitivity_connected": true,
-    "wind_connected": false,
+    "wind_connected": true,
     "regimes_connected": true
   }
 }
