@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2026-12-03T23:48:18.331419+00:00",
+  "generated_at_utc": "2026-12-04T00:37:59.952398+00:00",
   "fit_window_days": 180,
   "fit": {
-    "a": 0.012169635081283044,
-    "b": -1.195246822087826,
-    "c": 48.71764004237487,
+    "a": 0.012169635081283058,
+    "b": -1.195246822087827,
+    "c": 48.717640042374896,
     "n": 180,
     "r2": 0.3624
   },
@@ -936,12 +936,6 @@
   },
   "forecast_series": [
     {
-      "date": "2026-12-04",
-      "temp": 49.85,
-      "burn_implied": 19.376,
-      "burn_normal_delta": -1.25
-    },
-    {
       "date": "2026-12-05",
       "temp": 53.36,
       "burn_implied": 19.59,
@@ -1024,23 +1018,29 @@
       "temp": 35.53,
       "burn_implied": 21.613,
       "burn_normal_delta": -0.69
+    },
+    {
+      "date": "2026-12-19",
+      "temp": 36.77,
+      "burn_implied": 21.222,
+      "burn_normal_delta": -1.341
     }
   ],
   "ercot_fit": {
-    "slope_gw_per_f": 1.191,
-    "heating_gw_per_f": 0.192,
+    "slope_gw_per_f": 1.19,
+    "heating_gw_per_f": 0.19,
     "heating_days": 23,
     "balance_temp_f": 68.0,
     "model": "two-arm degree-day",
-    "intercept_gw": 48.54,
-    "r2": 0.9714,
-    "n": 129,
+    "intercept_gw": 48.56,
+    "r2": 0.9717,
+    "n": 130,
     "first_date": "2026-07-26",
-    "last_date": "2026-12-01",
-    "current_temp": 58.73,
-    "current_load_gw": 52.1,
-    "implied_load_gw": 50.3,
-    "residual_gw": 1.8,
+    "last_date": "2026-12-02",
+    "current_temp": 65.928,
+    "current_load_gw": 49.7,
+    "implied_load_gw": 49.0,
+    "residual_gw": 0.7,
     "points": [
       {
         "date": "2026-07-26",
@@ -1686,12 +1686,17 @@
         "date": "2026-12-01",
         "t": 58.73,
         "load_gw": 52.1
+      },
+      {
+        "date": "2026-12-02",
+        "t": 65.928,
+        "load_gw": 49.7
       }
     ],
     "fit_line": [
       {
         "t": 46.6,
-        "load_gw": 52.63
+        "load_gw": 52.62
       },
       {
         "t": 47.8,
@@ -1699,7 +1704,7 @@
       },
       {
         "t": 49.0,
-        "load_gw": 52.18
+        "load_gw": 52.17
       },
       {
         "t": 50.2,
@@ -1715,7 +1720,7 @@
       },
       {
         "t": 53.7,
-        "load_gw": 51.28
+        "load_gw": 51.29
       },
       {
         "t": 54.8,
@@ -1723,87 +1728,87 @@
       },
       {
         "t": 56.0,
-        "load_gw": 50.83
+        "load_gw": 50.84
       },
       {
         "t": 57.2,
-        "load_gw": 50.61
+        "load_gw": 50.62
       },
       {
         "t": 58.3,
-        "load_gw": 50.39
+        "load_gw": 50.4
       },
       {
         "t": 59.5,
-        "load_gw": 50.16
+        "load_gw": 50.17
       },
       {
         "t": 60.7,
-        "load_gw": 49.94
+        "load_gw": 49.95
       },
       {
         "t": 61.8,
-        "load_gw": 49.72
+        "load_gw": 49.73
       },
       {
         "t": 63.0,
-        "load_gw": 49.49
+        "load_gw": 49.51
       },
       {
         "t": 64.2,
-        "load_gw": 49.27
+        "load_gw": 49.29
       },
       {
         "t": 65.3,
-        "load_gw": 49.04
+        "load_gw": 49.06
       },
       {
         "t": 66.5,
-        "load_gw": 48.82
+        "load_gw": 48.84
       },
       {
         "t": 67.7,
-        "load_gw": 48.6
+        "load_gw": 48.62
       },
       {
         "t": 68.8,
-        "load_gw": 49.55
+        "load_gw": 49.57
       },
       {
         "t": 70.0,
-        "load_gw": 50.94
+        "load_gw": 50.96
       },
       {
         "t": 71.2,
-        "load_gw": 52.33
+        "load_gw": 52.35
       },
       {
         "t": 72.4,
-        "load_gw": 53.72
+        "load_gw": 53.74
       },
       {
         "t": 73.5,
-        "load_gw": 55.11
+        "load_gw": 55.13
       },
       {
         "t": 74.7,
-        "load_gw": 56.51
+        "load_gw": 56.52
       },
       {
         "t": 75.9,
-        "load_gw": 57.9
+        "load_gw": 57.91
       },
       {
         "t": 77.0,
-        "load_gw": 59.29
+        "load_gw": 59.3
       },
       {
         "t": 78.2,
-        "load_gw": 60.68
+        "load_gw": 60.69
       },
       {
         "t": 79.4,
-        "load_gw": 62.07
+        "load_gw": 62.08
       },
       {
         "t": 80.5,
@@ -1831,19 +1836,19 @@
       },
       {
         "t": 87.5,
-        "load_gw": 71.82
+        "load_gw": 71.81
       },
       {
         "t": 88.7,
-        "load_gw": 73.21
+        "load_gw": 73.2
       },
       {
         "t": 89.9,
-        "load_gw": 74.6
+        "load_gw": 74.59
       },
       {
         "t": 91.0,
-        "load_gw": 75.99
+        "load_gw": 75.98
       },
       {
         "t": 92.2,
