@@ -165,6 +165,18 @@
     ],
     "AIGFS": [
         {
+            "latest": "20261207_12",
+            "file": "AIGFS_anom_20261207_12.gif",
+            "kind": "anom"
+        },
+        {
+            "latest": "20261207_12",
+            "file": "AIGFS_shift_20261207_12_vs_20261207_06.gif",
+            "kind": "shift",
+            "previous": "20261207_06",
+            "hours": 6
+        },
+        {
             "latest": "20261207_06",
             "file": "AIGFS_anom_20261207_06.gif",
             "kind": "anom"
@@ -175,11 +187,6 @@
             "kind": "shift",
             "previous": "20261207_00",
             "hours": 6
-        },
-        {
-            "latest": "20261207_00",
-            "file": "AIGFS_anom_20261207_00.gif",
-            "kind": "anom"
         },
         {
             "latest": "20261207_00",
@@ -235,13 +242,6 @@
             "file": "AIGFS_shift_20261205_06_vs_20261205_00.gif",
             "kind": "shift",
             "previous": "20261205_00",
-            "hours": 6
-        },
-        {
-            "latest": "20261205_00",
-            "file": "AIGFS_shift_20261205_00_vs_20261204_18.gif",
-            "kind": "shift",
-            "previous": "20261204_18",
             "hours": 6
         }
     ],
@@ -915,6 +915,11 @@
     ],
     "GOOGLE_WN3": [
         {
+            "latest": "20261207_06",
+            "file": "GOOGLE_WN3_anom_20261207_06.gif",
+            "kind": "anom"
+        },
+        {
             "latest": "20261207_00",
             "file": "GOOGLE_WN3_anom_20261207_00.gif",
             "kind": "anom"
@@ -939,11 +944,6 @@
             "kind": "shift",
             "previous": "20261205_12",
             "hours": 36
-        },
-        {
-            "latest": "20261206_18",
-            "file": "GOOGLE_WN3_anom_20261206_18.gif",
-            "kind": "anom"
         },
         {
             "latest": "20261206_12",
@@ -1079,6 +1079,32 @@
     ],
     "HRRR": [
         {
+            "latest": "20261207_15",
+            "file": "HRRR_anom_20261207_15.gif",
+            "kind": "anom"
+        },
+        {
+            "latest": "20261207_15",
+            "file": "HRRR_shift_20261207_15_vs_20261207_14.gif",
+            "kind": "shift",
+            "previous": "20261207_14",
+            "hours": 1
+        },
+        {
+            "latest": "20261207_15",
+            "file": "HRRR_shift_20261207_15_vs_20261207_13.gif",
+            "kind": "shift",
+            "previous": "20261207_13",
+            "hours": 2
+        },
+        {
+            "latest": "20261207_15",
+            "file": "HRRR_shift_20261207_15_vs_20261207_12.gif",
+            "kind": "shift",
+            "previous": "20261207_12",
+            "hours": 3
+        },
+        {
             "latest": "20261207_14",
             "file": "HRRR_anom_20261207_14.gif",
             "kind": "anom"
@@ -1106,11 +1132,6 @@
         },
         {
             "latest": "20261207_12",
-            "file": "HRRR_anom_20261207_12.gif",
-            "kind": "anom"
-        },
-        {
-            "latest": "20261207_12",
             "file": "HRRR_shift_20261207_12_vs_20261207_11.gif",
             "kind": "shift",
             "previous": "20261207_11",
@@ -1135,27 +1156,6 @@
             "file": "HRRR_shift_20261207_11_vs_20261207_10.gif",
             "kind": "shift",
             "previous": "20261207_10",
-            "hours": 1
-        },
-        {
-            "latest": "20261207_11",
-            "file": "HRRR_shift_20261207_11_vs_20261207_09.gif",
-            "kind": "shift",
-            "previous": "20261207_09",
-            "hours": 2
-        },
-        {
-            "latest": "20261207_11",
-            "file": "HRRR_shift_20261207_11_vs_20261207_08.gif",
-            "kind": "shift",
-            "previous": "20261207_08",
-            "hours": 3
-        },
-        {
-            "latest": "20261207_09",
-            "file": "HRRR_shift_20261207_09_vs_20261207_08.gif",
-            "kind": "shift",
-            "previous": "20261207_08",
             "hours": 1
         }
     ],
