@@ -1,6 +1,6 @@
 {
-  "timestamp": "2026-12-07T06:43:26.297Z",
-  "composite_score": -3.15,
+  "timestamp": "2026-12-07T07:45:44.495Z",
+  "composite_score": -4.4,
   "signal": "BEARISH",
   "horizon": "Subseasonal \u00b7 weeks 2-6 (teleconnections, regimes, wind trend, freeze risk)",
   "confidence": 100.0,
@@ -18,21 +18,21 @@
       "score": 0.0
     },
     {
-      "name": "Mild East, Block Aloft, latent cold (Regime 1 (Arctic Block / Ridge East / Trough West))",
-      "score": -0.75
+      "name": "Mild Pattern: Eastern Ridge (Regime 2 (Ridge East))",
+      "score": -2.0
     }
   ],
   "stale_systems": [],
   "tactical_signal": {
-    "score": -0.63,
+    "score": -0.57,
     "bias": "STRONG BEAR",
     "horizon": "Days 0-15 (model consensus vs normals)"
   },
   "agreement_pct": 100.0,
-  "divergence_note": "Aligned: 0-15 day consensus STRONG BEAR (-0.63) and weeks 2-6 composite BEARISH (-3.15) point the same way.",
+  "divergence_note": "Aligned: 0-15 day consensus STRONG BEAR (-0.57) and weeks 2-6 composite BEARISH (-4.40) point the same way.",
   "detail": {
     "bull_accumulator": 0.0,
-    "bear_accumulator": 3.15
+    "bear_accumulator": 4.4
   },
   "system_status": {
     "teleconnections_connected": true,
