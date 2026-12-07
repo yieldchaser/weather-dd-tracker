@@ -1,14 +1,14 @@
 {
-  "timestamp": "2026-12-07T11:20:53.833917Z",
-  "ao": 0.595,
-  "nao": 1.478,
-  "pna": 1.097,
+  "timestamp": "2026-12-07T16:53:15.191858Z",
+  "ao": -0.117,
+  "nao": 1.283,
+  "pna": 1.09,
   "epo": 1.387,
-  "composite_score": 26,
+  "composite_score": 34,
   "as_of": {
-    "AO": "2026-12-04",
-    "NAO": "2026-12-04",
-    "PNA": "2026-12-04",
+    "AO": "2026-12-05",
+    "NAO": "2026-12-05",
+    "PNA": "2026-12-05",
     "EPO": "2026-12-03"
   },
   "stale_indices": [],
@@ -21,21 +21,21 @@
   "analogs": [
     {
       "year": 1993,
-      "distance": 1.92,
+      "distance": 2.0,
       "window": "Dec 08\u2013Feb 05",
       "next30_hdd_anomaly": 2.5,
       "next31_60_hdd_anomaly": 8.4
     },
     {
       "year": 1999,
-      "distance": 2.0,
+      "distance": 2.1,
       "window": "Dec 08\u2013Feb 05",
       "next30_hdd_anomaly": -1.9,
       "next31_60_hdd_anomaly": 3.5
     },
     {
       "year": 2014,
-      "distance": 2.02,
+      "distance": 2.11,
       "window": "Dec 08\u2013Feb 05",
       "next30_hdd_anomaly": -1.5,
       "next31_60_hdd_anomaly": 3.3
@@ -450,9 +450,9 @@
     ]
   },
   "change_7d": {
-    "ao": 0.135,
-    "nao": 0.539,
-    "pna": -0.081,
+    "ao": -0.397,
+    "nao": 0.198,
+    "pna": 0.257,
     "epo": 1.508
   },
   "status": "success"
