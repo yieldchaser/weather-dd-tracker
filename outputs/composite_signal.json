@@ -1,13 +1,13 @@
 {
-  "timestamp": "2026-12-08T16:45:29.443Z",
-  "composite_score": -1.8,
-  "signal": "BEARISH",
+  "timestamp": "2026-12-08T17:45:02.438Z",
+  "composite_score": -0.5,
+  "signal": "NEUTRAL",
   "horizon": "Subseasonal \u00b7 weeks 2-6 (teleconnections, regimes, wind trend, freeze risk)",
-  "confidence": 85.0,
+  "confidence": 77.5,
   "components": [
     {
-      "name": "Teleconnections Warm Anomaly",
-      "score": -1.3
+      "name": "Teleconnections Neutral Band",
+      "score": 0.0
     },
     {
       "name": "Weather Sensitivity Neutral",
@@ -24,15 +24,15 @@
   ],
   "stale_systems": [],
   "tactical_signal": {
-    "score": -0.79,
+    "score": -0.77,
     "bias": "STRONG BEAR",
     "horizon": "Days 0-15 (model consensus vs normals)"
   },
-  "agreement_pct": 100.0,
-  "divergence_note": "Aligned: 0-15 day consensus STRONG BEAR (-0.79) and weeks 2-6 composite BEARISH (-1.80) point the same way.",
+  "agreement_pct": null,
+  "divergence_note": null,
   "detail": {
     "bull_accumulator": 1.5,
-    "bear_accumulator": 3.3
+    "bear_accumulator": 2.0
   },
   "system_status": {
     "teleconnections_connected": true,
