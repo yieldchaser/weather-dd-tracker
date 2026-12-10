@@ -1,574 +1,569 @@
 {
-  "generated_at_utc": "2026-12-10T14:45:04.371109+00:00",
+  "generated_at_utc": "2026-12-10T15:44:27.935533+00:00",
   "fit_window_days": 180,
   "fit": {
-    "a": 0.014253601934696526,
-    "b": -1.4217091026670323,
-    "c": 54.80745250567783,
+    "a": 0.014646912768129535,
+    "b": -1.4703489828982494,
+    "c": 56.3095941759169,
     "n": 180,
-    "r2": 0.4968
+    "r2": 0.4996
   },
   "sensitivity": {
-    "current_temp_f": 41.1,
-    "bcf_per_f_at_current": -0.2501,
+    "current_temp_f": 42.6,
+    "bcf_per_f_at_current": -0.2216,
     "heating_arm": {
-      "bcf_per_dd": -0.0108,
-      "intercept": 20.065,
-      "n": 68,
-      "r2": 0.0008
+      "bcf_per_dd": 0.0005,
+      "intercept": 19.966,
+      "n": 69,
+      "r2": 0.0
     },
     "cooling_arm": {
-      "bcf_per_dd": 0.6713,
-      "intercept": 21.546,
-      "n": 112,
-      "r2": 0.2119
+      "bcf_per_dd": 0.6754,
+      "intercept": 21.56,
+      "n": 111,
+      "r2": 0.2158
     }
   },
   "performance_series": [
     {
-      "date": "2026-06-11",
-      "realized": 22.006,
-      "normal_wx_implied": 25.614
-    },
-    {
       "date": "2026-06-12",
       "realized": 24.117,
-      "normal_wx_implied": 25.602
+      "normal_wx_implied": 25.632
     },
     {
       "date": "2026-06-13",
       "realized": 21.87,
-      "normal_wx_implied": 25.313
+      "normal_wx_implied": 25.34
     },
     {
       "date": "2026-06-14",
       "realized": 19.364,
-      "normal_wx_implied": 25.375
+      "normal_wx_implied": 25.403
     },
     {
       "date": "2026-06-15",
       "realized": 20.064,
-      "normal_wx_implied": 25.546
+      "normal_wx_implied": 25.576
     },
     {
       "date": "2026-06-16",
       "realized": 20.012,
-      "normal_wx_implied": 25.817
+      "normal_wx_implied": 25.849
     },
     {
       "date": "2026-06-17",
       "realized": 18.341,
-      "normal_wx_implied": 26.075
+      "normal_wx_implied": 26.111
     },
     {
       "date": "2026-06-18",
       "realized": 18.118,
-      "normal_wx_implied": 26.447
+      "normal_wx_implied": 26.487
     },
     {
       "date": "2026-06-19",
       "realized": 20.926,
-      "normal_wx_implied": 26.615
+      "normal_wx_implied": 26.658
     },
     {
       "date": "2026-06-20",
       "realized": 19.287,
-      "normal_wx_implied": 26.636
+      "normal_wx_implied": 26.679
     },
     {
       "date": "2026-06-21",
       "realized": 17.207,
-      "normal_wx_implied": 26.85
+      "normal_wx_implied": 26.896
     },
     {
       "date": "2026-06-22",
       "realized": 17.835,
-      "normal_wx_implied": 26.86
+      "normal_wx_implied": 26.905
     },
     {
       "date": "2026-06-23",
       "realized": 20.634,
-      "normal_wx_implied": 26.831
+      "normal_wx_implied": 26.876
     },
     {
       "date": "2026-06-24",
       "realized": 19.924,
-      "normal_wx_implied": 27.22
+      "normal_wx_implied": 27.27
     },
     {
       "date": "2026-06-25",
       "realized": 19.884,
-      "normal_wx_implied": 27.541
+      "normal_wx_implied": 27.596
     },
     {
       "date": "2026-06-26",
       "realized": 19.845,
-      "normal_wx_implied": 27.849
+      "normal_wx_implied": 27.908
     },
     {
       "date": "2026-06-27",
       "realized": 18.65,
-      "normal_wx_implied": 27.744
+      "normal_wx_implied": 27.802
     },
     {
       "date": "2026-06-28",
       "realized": 17.343,
-      "normal_wx_implied": 27.797
+      "normal_wx_implied": 27.855
     },
     {
       "date": "2026-06-29",
       "realized": 18.631,
-      "normal_wx_implied": 27.878
+      "normal_wx_implied": 27.938
     },
     {
       "date": "2026-06-30",
       "realized": 22.287,
-      "normal_wx_implied": 27.824
+      "normal_wx_implied": 27.883
     },
     {
       "date": "2026-07-01",
       "realized": 23.864,
-      "normal_wx_implied": 27.823
+      "normal_wx_implied": 27.882
     },
     {
       "date": "2026-07-02",
       "realized": 25.345,
-      "normal_wx_implied": 27.871
+      "normal_wx_implied": 27.93
     },
     {
       "date": "2026-07-03",
       "realized": 24.939,
-      "normal_wx_implied": 28.093
+      "normal_wx_implied": 28.156
     },
     {
       "date": "2026-07-04",
       "realized": 23.731,
-      "normal_wx_implied": 28.521
+      "normal_wx_implied": 28.59
     },
     {
       "date": "2026-07-05",
       "realized": 23.086,
-      "normal_wx_implied": 28.823
+      "normal_wx_implied": 28.896
     },
     {
       "date": "2026-07-06",
       "realized": 22.835,
-      "normal_wx_implied": 28.952
+      "normal_wx_implied": 29.027
     },
     {
       "date": "2026-07-07",
       "realized": 24.195,
-      "normal_wx_implied": 28.984
+      "normal_wx_implied": 29.06
     },
     {
       "date": "2026-07-08",
       "realized": 24.01,
-      "normal_wx_implied": 28.862
+      "normal_wx_implied": 28.936
     },
     {
       "date": "2026-07-09",
       "realized": 24.973,
-      "normal_wx_implied": 28.823
+      "normal_wx_implied": 28.896
     },
     {
       "date": "2026-07-10",
       "realized": 25.226,
-      "normal_wx_implied": 28.761
+      "normal_wx_implied": 28.834
     },
     {
       "date": "2026-07-11",
       "realized": 23.781,
-      "normal_wx_implied": 28.48
+      "normal_wx_implied": 28.549
     },
     {
       "date": "2026-07-12",
       "realized": 22.8,
-      "normal_wx_implied": 28.591
+      "normal_wx_implied": 28.661
     },
     {
       "date": "2026-07-13",
       "realized": 23.93,
-      "normal_wx_implied": 28.8
+      "normal_wx_implied": 28.873
     },
     {
       "date": "2026-07-14",
       "realized": 26.653,
-      "normal_wx_implied": 28.953
+      "normal_wx_implied": 29.029
     },
     {
       "date": "2026-07-15",
       "realized": 27.827,
-      "normal_wx_implied": 29.152
+      "normal_wx_implied": 29.231
     },
     {
       "date": "2026-07-16",
       "realized": 27.292,
-      "normal_wx_implied": 29.433
+      "normal_wx_implied": 29.516
     },
     {
       "date": "2026-07-17",
       "realized": 26.19,
-      "normal_wx_implied": 29.962
+      "normal_wx_implied": 30.053
     },
     {
       "date": "2026-07-18",
       "realized": 24.348,
-      "normal_wx_implied": 30.231
+      "normal_wx_implied": 30.326
     },
     {
       "date": "2026-07-19",
       "realized": 23.244,
-      "normal_wx_implied": 30.022
+      "normal_wx_implied": 30.113
     },
     {
       "date": "2026-07-20",
       "realized": 24.027,
-      "normal_wx_implied": 29.836
+      "normal_wx_implied": 29.925
     },
     {
       "date": "2026-07-21",
       "realized": 26.07,
-      "normal_wx_implied": 29.832
+      "normal_wx_implied": 29.92
     },
     {
       "date": "2026-07-22",
       "realized": 26.528,
-      "normal_wx_implied": 29.553
+      "normal_wx_implied": 29.638
     },
     {
       "date": "2026-07-23",
       "realized": 25.614,
-      "normal_wx_implied": 29.127
+      "normal_wx_implied": 29.205
     },
     {
       "date": "2026-07-24",
       "realized": 23.542,
-      "normal_wx_implied": 28.626
+      "normal_wx_implied": 28.696
     },
     {
       "date": "2026-07-25",
       "realized": 23.024,
-      "normal_wx_implied": 28.558
+      "normal_wx_implied": 28.628
     },
     {
       "date": "2026-07-26",
       "realized": 23.632,
-      "normal_wx_implied": 28.807
+      "normal_wx_implied": 28.88
     },
     {
       "date": "2026-07-27",
       "realized": 25.56,
-      "normal_wx_implied": 28.933
+      "normal_wx_implied": 29.008
     },
     {
       "date": "2026-07-28",
       "realized": 27.258,
-      "normal_wx_implied": 28.929
+      "normal_wx_implied": 29.004
     },
     {
       "date": "2026-07-29",
       "realized": 31.335,
-      "normal_wx_implied": 28.713
+      "normal_wx_implied": 28.785
     },
     {
       "date": "2026-07-30",
       "realized": 30.361,
-      "normal_wx_implied": 28.596
+      "normal_wx_implied": 28.666
     },
     {
       "date": "2026-07-31",
       "realized": 30.608,
-      "normal_wx_implied": 28.653
+      "normal_wx_implied": 28.723
     },
     {
       "date": "2026-08-01",
       "realized": 30.047,
-      "normal_wx_implied": 29.13
+      "normal_wx_implied": 29.208
     },
     {
       "date": "2026-08-02",
       "realized": 29.98,
-      "normal_wx_implied": 29.495
+      "normal_wx_implied": 29.579
     },
     {
       "date": "2026-08-03",
       "realized": 29.86,
-      "normal_wx_implied": 29.459
+      "normal_wx_implied": 29.542
     },
     {
       "date": "2026-08-04",
       "realized": 29.86,
-      "normal_wx_implied": 29.166
+      "normal_wx_implied": 29.244
     },
     {
       "date": "2026-08-05",
       "realized": 31.149,
-      "normal_wx_implied": 28.476
+      "normal_wx_implied": 28.545
     },
     {
       "date": "2026-08-06",
       "realized": 33.394,
-      "normal_wx_implied": 27.874
+      "normal_wx_implied": 27.933
     },
     {
       "date": "2026-08-07",
       "realized": 33.754,
-      "normal_wx_implied": 28.026
+      "normal_wx_implied": 28.088
     },
     {
       "date": "2026-08-08",
       "realized": 32.426,
-      "normal_wx_implied": 28.344
+      "normal_wx_implied": 28.41
     },
     {
       "date": "2026-08-09",
       "realized": 30.288,
-      "normal_wx_implied": 28.517
+      "normal_wx_implied": 28.586
     },
     {
       "date": "2026-08-10",
       "realized": 32.884,
-      "normal_wx_implied": 28.55
+      "normal_wx_implied": 28.619
     },
     {
       "date": "2026-08-11",
       "realized": 32.361,
-      "normal_wx_implied": 28.218
+      "normal_wx_implied": 28.282
     },
     {
       "date": "2026-08-12",
       "realized": 31.811,
-      "normal_wx_implied": 27.975
+      "normal_wx_implied": 28.037
     },
     {
       "date": "2026-08-13",
       "realized": 31.306,
-      "normal_wx_implied": 27.971
+      "normal_wx_implied": 28.032
     },
     {
       "date": "2026-08-14",
       "realized": 31.22,
-      "normal_wx_implied": 27.765
+      "normal_wx_implied": 27.823
     },
     {
       "date": "2026-08-15",
       "realized": 29.056,
-      "normal_wx_implied": 27.596
+      "normal_wx_implied": 27.652
     },
     {
       "date": "2026-08-16",
       "realized": 30.56,
-      "normal_wx_implied": 27.987
+      "normal_wx_implied": 28.048
     },
     {
       "date": "2026-08-17",
       "realized": 33.205,
-      "normal_wx_implied": 28.213
+      "normal_wx_implied": 28.277
     },
     {
       "date": "2026-08-18",
       "realized": 33.86,
-      "normal_wx_implied": 27.947
+      "normal_wx_implied": 28.008
     },
     {
       "date": "2026-08-19",
       "realized": 33.711,
-      "normal_wx_implied": 27.513
+      "normal_wx_implied": 27.567
     },
     {
       "date": "2026-08-20",
       "realized": 34.635,
-      "normal_wx_implied": 27.271
+      "normal_wx_implied": 27.322
     },
     {
       "date": "2026-08-21",
       "realized": 33.255,
-      "normal_wx_implied": 27.305
+      "normal_wx_implied": 27.357
     },
     {
       "date": "2026-08-22",
       "realized": 29.639,
-      "normal_wx_implied": 27.363
+      "normal_wx_implied": 27.416
     },
     {
       "date": "2026-08-23",
       "realized": 29.183,
-      "normal_wx_implied": 27.174
+      "normal_wx_implied": 27.224
     },
     {
       "date": "2026-08-24",
       "realized": 30.357,
-      "normal_wx_implied": 27.255
+      "normal_wx_implied": 27.306
     },
     {
       "date": "2026-08-25",
       "realized": 31.529,
-      "normal_wx_implied": 27.508
+      "normal_wx_implied": 27.562
     },
     {
       "date": "2026-08-26",
       "realized": 33.833,
-      "normal_wx_implied": 27.697
+      "normal_wx_implied": 27.754
     },
     {
       "date": "2026-08-27",
       "realized": 35.913,
-      "normal_wx_implied": 27.887
+      "normal_wx_implied": 27.946
     },
     {
       "date": "2026-08-28",
       "realized": 34.258,
-      "normal_wx_implied": 27.778
+      "normal_wx_implied": 27.836
     },
     {
       "date": "2026-08-29",
       "realized": 27.201,
-      "normal_wx_implied": 27.289
+      "normal_wx_implied": 27.341
     },
     {
       "date": "2026-08-30",
       "realized": 26.259,
-      "normal_wx_implied": 27.016
+      "normal_wx_implied": 27.064
     },
     {
       "date": "2026-08-31",
       "realized": 31.084,
-      "normal_wx_implied": 27.05
+      "normal_wx_implied": 27.098
     },
     {
       "date": "2026-09-01",
       "realized": 31.074,
-      "normal_wx_implied": 26.513
+      "normal_wx_implied": 26.554
     },
     {
       "date": "2026-09-02",
       "realized": 30.17,
-      "normal_wx_implied": 26.35
+      "normal_wx_implied": 26.39
     },
     {
       "date": "2026-09-03",
       "realized": 29.731,
-      "normal_wx_implied": 26.508
+      "normal_wx_implied": 26.55
     },
     {
       "date": "2026-09-04",
       "realized": 30.001,
-      "normal_wx_implied": 26.432
+      "normal_wx_implied": 26.472
     },
     {
       "date": "2026-09-05",
       "realized": 27.432,
-      "normal_wx_implied": 25.872
+      "normal_wx_implied": 25.906
     },
     {
       "date": "2026-09-06",
       "realized": 25.599,
-      "normal_wx_implied": 25.605
+      "normal_wx_implied": 25.635
     },
     {
       "date": "2026-09-07",
       "realized": 23.379,
-      "normal_wx_implied": 25.829
+      "normal_wx_implied": 25.861
     },
     {
       "date": "2026-09-08",
       "realized": 26.412,
-      "normal_wx_implied": 25.526
+      "normal_wx_implied": 25.555
     },
     {
       "date": "2026-09-09",
       "realized": 30.477,
-      "normal_wx_implied": 25.136
+      "normal_wx_implied": 25.161
     },
     {
       "date": "2026-09-10",
       "realized": 30.981,
-      "normal_wx_implied": 24.897
+      "normal_wx_implied": 24.919
     },
     {
       "date": "2026-09-11",
       "realized": 27.554,
-      "normal_wx_implied": 24.441
+      "normal_wx_implied": 24.458
     },
     {
       "date": "2026-09-12",
       "realized": 24.51,
-      "normal_wx_implied": 24.284
+      "normal_wx_implied": 24.3
     },
     {
       "date": "2026-09-13",
       "realized": 24.696,
-      "normal_wx_implied": 24.489
+      "normal_wx_implied": 24.507
     },
     {
       "date": "2026-09-14",
       "realized": 22.508,
-      "normal_wx_implied": 24.468
+      "normal_wx_implied": 24.486
     },
     {
       "date": "2026-09-15",
       "realized": 23.075,
-      "normal_wx_implied": 24.021
+      "normal_wx_implied": 24.035
     },
     {
       "date": "2026-09-16",
       "realized": 27.452,
-      "normal_wx_implied": 23.743
+      "normal_wx_implied": 23.754
     },
     {
       "date": "2026-09-17",
       "realized": 28.695,
-      "normal_wx_implied": 23.692
+      "normal_wx_implied": 23.702
     },
     {
       "date": "2026-09-18",
       "realized": 26.789,
-      "normal_wx_implied": 23.57
+      "normal_wx_implied": 23.579
     },
     {
       "date": "2026-09-19",
       "realized": 23.482,
-      "normal_wx_implied": 23.231
+      "normal_wx_implied": 23.237
     },
     {
       "date": "2026-09-20",
       "realized": 23.738,
-      "normal_wx_implied": 23.135
+      "normal_wx_implied": 23.14
     },
     {
       "date": "2026-09-21",
       "realized": 24.249,
-      "normal_wx_implied": 23.188
+      "normal_wx_implied": 23.194
     },
     {
       "date": "2026-09-22",
       "realized": 23.496,
-      "normal_wx_implied": 22.973
+      "normal_wx_implied": 22.978
     },
     {
       "date": "2026-09-23",
       "realized": 22.673,
-      "normal_wx_implied": 22.711
+      "normal_wx_implied": 22.714
     },
     {
       "date": "2026-09-24",
       "realized": 22.281,
-      "normal_wx_implied": 22.437
+      "normal_wx_implied": 22.438
     },
     {
       "date": "2026-09-25",
       "realized": 21.968,
-      "normal_wx_implied": 22.356
+      "normal_wx_implied": 22.357
     },
     {
       "date": "2026-09-26",
       "realized": 18.633,
-      "normal_wx_implied": 22.457
+      "normal_wx_implied": 22.458
     },
     {
       "date": "2026-09-27",
       "realized": 20.673,
-      "normal_wx_implied": 22.464
+      "normal_wx_implied": 22.465
     },
     {
       "date": "2026-09-28",
@@ -578,37 +573,37 @@
     {
       "date": "2026-09-29",
       "realized": 21.681,
-      "normal_wx_implied": 21.525
+      "normal_wx_implied": 21.524
     },
     {
       "date": "2026-09-30",
       "realized": 22.09,
-      "normal_wx_implied": 21.213
+      "normal_wx_implied": 21.212
     },
     {
       "date": "2026-10-01",
       "realized": 23.946,
-      "normal_wx_implied": 21.196
+      "normal_wx_implied": 21.195
     },
     {
       "date": "2026-10-02",
       "realized": 23.821,
-      "normal_wx_implied": 21.301
+      "normal_wx_implied": 21.3
     },
     {
       "date": "2026-10-03",
       "realized": 22.086,
-      "normal_wx_implied": 21.301
+      "normal_wx_implied": 21.299
     },
     {
       "date": "2026-10-04",
       "realized": 21.807,
-      "normal_wx_implied": 21.239
+      "normal_wx_implied": 21.238
     },
     {
       "date": "2026-10-05",
       "realized": 22.247,
-      "normal_wx_implied": 20.903
+      "normal_wx_implied": 20.902
     },
     {
       "date": "2026-10-06",
@@ -633,397 +628,402 @@
     {
       "date": "2026-10-10",
       "realized": 17.387,
-      "normal_wx_implied": 20.636
+      "normal_wx_implied": 20.637
     },
     {
       "date": "2026-10-11",
       "realized": 16.087,
-      "normal_wx_implied": 20.391
+      "normal_wx_implied": 20.394
     },
     {
       "date": "2026-10-12",
       "realized": 18.409,
-      "normal_wx_implied": 20.202
+      "normal_wx_implied": 20.207
     },
     {
       "date": "2026-10-13",
       "realized": 21.022,
-      "normal_wx_implied": 20.146
+      "normal_wx_implied": 20.152
     },
     {
       "date": "2026-10-14",
       "realized": 23.478,
-      "normal_wx_implied": 20.115
+      "normal_wx_implied": 20.122
     },
     {
       "date": "2026-10-15",
       "realized": 21.846,
-      "normal_wx_implied": 20.003
+      "normal_wx_implied": 20.012
     },
     {
       "date": "2026-10-16",
       "realized": 16.72,
-      "normal_wx_implied": 19.837
+      "normal_wx_implied": 19.851
     },
     {
       "date": "2026-10-17",
       "realized": 15.377,
-      "normal_wx_implied": 19.707
+      "normal_wx_implied": 19.725
     },
     {
       "date": "2026-10-18",
       "realized": 14.335,
-      "normal_wx_implied": 19.673
+      "normal_wx_implied": 19.692
     },
     {
       "date": "2026-10-19",
       "realized": 17.095,
-      "normal_wx_implied": 19.623
+      "normal_wx_implied": 19.644
     },
     {
       "date": "2026-10-20",
       "realized": 18.336,
-      "normal_wx_implied": 19.659
+      "normal_wx_implied": 19.679
     },
     {
       "date": "2026-10-21",
       "realized": 20.279,
-      "normal_wx_implied": 19.672
+      "normal_wx_implied": 19.691
     },
     {
       "date": "2026-10-22",
       "realized": 21.104,
-      "normal_wx_implied": 19.559
+      "normal_wx_implied": 19.584
     },
     {
       "date": "2026-10-23",
       "realized": 17.686,
-      "normal_wx_implied": 19.519
+      "normal_wx_implied": 19.547
     },
     {
       "date": "2026-10-24",
       "realized": 16.151,
-      "normal_wx_implied": 19.518
+      "normal_wx_implied": 19.546
     },
     {
       "date": "2026-10-25",
       "realized": 17.766,
-      "normal_wx_implied": 19.467
+      "normal_wx_implied": 19.498
     },
     {
       "date": "2026-10-26",
       "realized": 19.805,
-      "normal_wx_implied": 19.441
+      "normal_wx_implied": 19.475
     },
     {
       "date": "2026-10-27",
       "realized": 21.211,
-      "normal_wx_implied": 19.428
+      "normal_wx_implied": 19.463
     },
     {
       "date": "2026-10-28",
       "realized": 19.513,
-      "normal_wx_implied": 19.38
+      "normal_wx_implied": 19.423
     },
     {
       "date": "2026-10-29",
       "realized": 21.477,
-      "normal_wx_implied": 19.358
+      "normal_wx_implied": 19.409
     },
     {
       "date": "2026-10-30",
       "realized": 21.822,
-      "normal_wx_implied": 19.358
+      "normal_wx_implied": 19.409
     },
     {
       "date": "2026-10-31",
       "realized": 21.887,
-      "normal_wx_implied": 19.364
+      "normal_wx_implied": 19.412
     },
     {
       "date": "2026-11-01",
       "realized": 19.921,
-      "normal_wx_implied": 19.362
+      "normal_wx_implied": 19.411
     },
     {
       "date": "2026-11-02",
       "realized": 17.42,
-      "normal_wx_implied": 19.358
+      "normal_wx_implied": 19.416
     },
     {
       "date": "2026-11-03",
       "realized": 18.359,
-      "normal_wx_implied": 19.381
+      "normal_wx_implied": 19.449
     },
     {
       "date": "2026-11-04",
       "realized": 19.695,
-      "normal_wx_implied": 19.41
+      "normal_wx_implied": 19.484
     },
     {
       "date": "2026-11-05",
       "realized": 18.955,
-      "normal_wx_implied": 19.382
+      "normal_wx_implied": 19.45
     },
     {
       "date": "2026-11-06",
       "realized": 22.041,
-      "normal_wx_implied": 19.383
+      "normal_wx_implied": 19.451
     },
     {
       "date": "2026-11-07",
       "realized": 21.062,
-      "normal_wx_implied": 19.45
+      "normal_wx_implied": 19.532
     },
     {
       "date": "2026-11-08",
       "realized": 18.393,
-      "normal_wx_implied": 19.557
+      "normal_wx_implied": 19.652
     },
     {
       "date": "2026-11-09",
       "realized": 19.96,
-      "normal_wx_implied": 19.527
+      "normal_wx_implied": 19.619
     },
     {
       "date": "2026-11-10",
       "realized": 20.823,
-      "normal_wx_implied": 19.499
+      "normal_wx_implied": 19.587
     },
     {
       "date": "2026-11-11",
       "realized": 20.323,
-      "normal_wx_implied": 19.584
+      "normal_wx_implied": 19.683
     },
     {
       "date": "2026-11-12",
       "realized": 21.235,
-      "normal_wx_implied": 19.815
+      "normal_wx_implied": 19.936
     },
     {
       "date": "2026-11-13",
       "realized": 22.209,
-      "normal_wx_implied": 19.908
+      "normal_wx_implied": 20.037
     },
     {
       "date": "2026-11-14",
       "realized": 19.245,
-      "normal_wx_implied": 19.816
+      "normal_wx_implied": 19.937
     },
     {
       "date": "2026-11-15",
       "realized": 19.657,
-      "normal_wx_implied": 19.754
+      "normal_wx_implied": 19.87
     },
     {
       "date": "2026-11-16",
       "realized": 21.921,
-      "normal_wx_implied": 19.858
+      "normal_wx_implied": 19.982
     },
     {
       "date": "2026-11-17",
       "realized": 19.95,
-      "normal_wx_implied": 20.033
+      "normal_wx_implied": 20.171
     },
     {
       "date": "2026-11-18",
       "realized": 18.211,
-      "normal_wx_implied": 20.082
+      "normal_wx_implied": 20.223
     },
     {
       "date": "2026-11-19",
       "realized": 19.569,
-      "normal_wx_implied": 19.93
+      "normal_wx_implied": 20.06
     },
     {
       "date": "2026-11-20",
       "realized": 17.506,
-      "normal_wx_implied": 19.941
+      "normal_wx_implied": 20.072
     },
     {
       "date": "2026-11-21",
       "realized": 15.957,
-      "normal_wx_implied": 20.056
+      "normal_wx_implied": 20.196
     },
     {
       "date": "2026-11-23",
       "realized": 19.595,
-      "normal_wx_implied": 20.301
+      "normal_wx_implied": 20.459
     },
     {
       "date": "2026-11-24",
       "realized": 24.0,
-      "normal_wx_implied": 20.476
+      "normal_wx_implied": 20.645
     },
     {
       "date": "2026-11-25",
       "realized": 25.155,
-      "normal_wx_implied": 20.473
+      "normal_wx_implied": 20.642
     },
     {
       "date": "2026-11-26",
       "realized": 21.946,
-      "normal_wx_implied": 20.332
+      "normal_wx_implied": 20.491
     },
     {
       "date": "2026-11-27",
       "realized": 19.01,
-      "normal_wx_implied": 20.441
+      "normal_wx_implied": 20.608
     },
     {
       "date": "2026-11-28",
       "realized": 16.836,
-      "normal_wx_implied": 20.5
+      "normal_wx_implied": 20.671
     },
     {
       "date": "2026-11-29",
       "realized": 15.422,
-      "normal_wx_implied": 20.461
+      "normal_wx_implied": 20.629
     },
     {
       "date": "2026-11-30",
       "realized": 19.587,
-      "normal_wx_implied": 20.376
+      "normal_wx_implied": 20.538
     },
     {
       "date": "2026-12-01",
       "realized": 20.733,
-      "normal_wx_implied": 20.569
+      "normal_wx_implied": 20.744
     },
     {
       "date": "2026-12-02",
       "realized": 20.106,
-      "normal_wx_implied": 21.019
+      "normal_wx_implied": 21.221
     },
     {
       "date": "2026-12-03",
       "realized": 19.92,
-      "normal_wx_implied": 20.973
+      "normal_wx_implied": 21.173
     },
     {
       "date": "2026-12-04",
       "realized": 20.811,
-      "normal_wx_implied": 21.057
+      "normal_wx_implied": 21.261
     },
     {
       "date": "2026-12-05",
       "realized": 20.812,
-      "normal_wx_implied": 21.4
+      "normal_wx_implied": 21.624
     },
     {
       "date": "2026-12-06",
       "realized": 17.249,
-      "normal_wx_implied": 21.907
+      "normal_wx_implied": 22.158
     },
     {
       "date": "2026-12-07",
       "realized": 18.03,
-      "normal_wx_implied": 22.236
+      "normal_wx_implied": 22.504
     },
     {
       "date": "2026-12-08",
       "realized": 23.086,
-      "normal_wx_implied": 22.776
+      "normal_wx_implied": 23.07
+    },
+    {
+      "date": "2026-12-09",
+      "realized": 23.208,
+      "normal_wx_implied": 22.721
     }
   ],
   "model_error": {
-    "bias_7d": 0.382,
-    "mae_7d": 1.375,
+    "bias_7d": 0.697,
+    "mae_7d": 1.726,
     "n_7d": 7,
-    "bias_28d": 0.166,
-    "mae_28d": 1.619,
+    "bias_28d": 0.122,
+    "mae_28d": 1.645,
     "n_28d": 28
   },
   "forecast_series": [
     {
       "date": "2026-12-11",
-      "temp": 40.62,
-      "burn_implied": 20.576,
-      "burn_normal_delta": -1.877
+      "temp": 40.6,
+      "burn_implied": 20.757,
+      "burn_normal_delta": -1.974
     },
     {
       "date": "2026-12-12",
       "temp": 40.85,
-      "burn_implied": 20.516,
-      "burn_normal_delta": -1.857
+      "burn_implied": 20.687,
+      "burn_normal_delta": -1.96
     },
     {
       "date": "2026-12-13",
-      "temp": 41.72,
-      "burn_implied": 20.303,
-      "burn_normal_delta": -2.028
+      "temp": 41.79,
+      "burn_implied": 20.443,
+      "burn_normal_delta": -2.161
     },
     {
       "date": "2026-12-14",
-      "temp": 43.79,
-      "burn_implied": 19.883,
-      "burn_normal_delta": -2.079
+      "temp": 43.83,
+      "burn_implied": 20.002,
+      "burn_normal_delta": -2.214
     },
     {
       "date": "2026-12-15",
-      "temp": 43.07,
-      "burn_implied": 20.015,
-      "burn_normal_delta": -2.192
+      "temp": 43.17,
+      "burn_implied": 20.131,
+      "burn_normal_delta": -2.342
     },
     {
       "date": "2026-12-16",
-      "temp": 37.28,
-      "burn_implied": 21.616,
-      "burn_normal_delta": -0.829
+      "temp": 37.24,
+      "burn_implied": 21.866,
+      "burn_normal_delta": -0.857
     },
     {
       "date": "2026-12-17",
-      "temp": 36.7,
-      "burn_implied": 21.829,
-      "burn_normal_delta": -0.717
+      "temp": 36.6,
+      "burn_implied": 22.115,
+      "burn_normal_delta": -0.714
     },
     {
       "date": "2026-12-18",
       "temp": 36.1,
-      "burn_implied": 22.059,
-      "burn_normal_delta": -1.079
+      "burn_implied": 22.318,
+      "burn_normal_delta": -1.133
     },
     {
       "date": "2026-12-19",
       "temp": 36.41,
-      "burn_implied": 21.939,
-      "burn_normal_delta": -1.518
+      "burn_implied": 22.191,
+      "burn_normal_delta": -1.593
     },
     {
       "date": "2026-12-20",
       "temp": 37.43,
-      "burn_implied": 21.562,
-      "burn_normal_delta": -1.821
+      "burn_implied": 21.795,
+      "burn_normal_delta": -1.912
     },
     {
       "date": "2026-12-21",
       "temp": 38.65,
-      "burn_implied": 21.151,
-      "burn_normal_delta": -1.719
+      "burn_implied": 21.36,
+      "burn_normal_delta": -1.809
     },
     {
       "date": "2026-12-22",
       "temp": 39.3,
-      "burn_implied": 20.949,
-      "burn_normal_delta": -1.595
+      "burn_implied": 21.147,
+      "burn_normal_delta": -1.68
     },
     {
       "date": "2026-12-23",
       "temp": 39.68,
-      "burn_implied": 20.836,
-      "burn_normal_delta": -1.604
+      "burn_implied": 21.028,
+      "burn_normal_delta": -1.691
     },
     {
       "date": "2026-12-24",
       "temp": 39.56,
-      "burn_implied": 20.871,
-      "burn_normal_delta": -2.087
+      "burn_implied": 21.065,
+      "burn_normal_delta": -2.197
     },
     {
       "date": "2026-12-25",
       "temp": 37.9,
-      "burn_implied": 21.399,
-      "burn_normal_delta": -2.399
+      "burn_implied": 21.622,
+      "burn_normal_delta": -2.519
     }
   ],
   "ercot_fit": {
