@@ -1,9 +1,9 @@
 {
-  "timestamp": "2026-12-10T23:44:31.901Z",
-  "composite_score": -2.6,
-  "signal": "BEARISH",
+  "timestamp": "2026-12-11T01:46:11.547Z",
+  "composite_score": 0.4,
+  "signal": "NEUTRAL",
   "horizon": "Subseasonal \u00b7 weeks 2-6 (teleconnections, regimes, wind trend, freeze risk)",
-  "confidence": 100.0,
+  "confidence": 70.0,
   "components": [
     {
       "name": "Teleconnections Warm Anomaly",
@@ -14,25 +14,25 @@
       "score": 0.0
     },
     {
-      "name": "Wind Generation Normal",
-      "score": 0.0
+      "name": "Strong Wind Surplus",
+      "score": -1.5
     },
     {
-      "name": "Mild Pattern: Eastern Ridge (Regime 2 (Ridge East))",
-      "score": -2.0
+      "name": "Cold Delivery: Eastern Trough (Regime 5 (Arctic Block / Trough East / Ridge West))",
+      "score": 2.5
     }
   ],
   "stale_systems": [],
   "tactical_signal": {
-    "score": -0.67,
+    "score": -0.68,
     "bias": "STRONG BEAR",
     "horizon": "Days 0-15 (model consensus vs normals)"
   },
-  "agreement_pct": 100.0,
-  "divergence_note": "Aligned: 0-15 day consensus STRONG BEAR (-0.67) and weeks 2-6 composite BEARISH (-2.60) point the same way.",
+  "agreement_pct": null,
+  "divergence_note": null,
   "detail": {
-    "bull_accumulator": 0.0,
-    "bear_accumulator": 2.6
+    "bull_accumulator": 2.5,
+    "bear_accumulator": 2.1
   },
   "system_status": {
     "teleconnections_connected": true,
