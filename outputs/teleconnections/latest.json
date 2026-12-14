@@ -1,14 +1,14 @@
 {
-  "timestamp": "2026-12-14T11:21:57.925883Z",
-  "ao": 0.099,
-  "nao": 0.064,
-  "pna": 0.834,
+  "timestamp": "2026-12-14T17:23:58.877569Z",
+  "ao": 0.086,
+  "nao": 0.036,
+  "pna": 0.962,
   "epo": 0.924,
-  "composite_score": 48,
+  "composite_score": 46,
   "as_of": {
-    "AO": "2026-12-11",
-    "NAO": "2026-12-11",
-    "PNA": "2026-12-11",
+    "AO": "2026-12-12",
+    "NAO": "2026-12-12",
+    "PNA": "2026-12-12",
     "EPO": "2026-12-10"
   },
   "stale_indices": [],
@@ -21,21 +21,21 @@
   "analogs": [
     {
       "year": 2003,
-      "distance": 1.2,
+      "distance": 1.25,
       "window": "Dec 15\u2013Feb 12",
       "next30_hdd_anomaly": -1.0,
       "next31_60_hdd_anomaly": 6.6
     },
     {
       "year": 2018,
-      "distance": 1.35,
+      "distance": 1.38,
       "window": "Dec 15\u2013Feb 12",
       "next30_hdd_anomaly": -4.2,
       "next31_60_hdd_anomaly": 1.2
     },
     {
       "year": 2020,
-      "distance": 1.68,
+      "distance": 1.66,
       "window": "Dec 15\u2013Feb 12",
       "next30_hdd_anomaly": -0.8,
       "next31_60_hdd_anomaly": 0.3
@@ -43,19 +43,12 @@
   ],
   "mjo": {
     "phase": 1,
-    "amplitude": 1.229,
+    "amplitude": 1.27,
     "active": true,
-    "as_of": "2026-12-09",
+    "as_of": "2026-12-10",
     "stale": false,
     "source": "NOAA PSL ROMI (CPC OLR)",
     "trail": [
-      {
-        "date": "2026-10-31",
-        "x": 0.61,
-        "y": -0.27,
-        "amplitude": 0.667,
-        "phase": 4
-      },
       {
         "date": "2026-11-01",
         "x": 0.463,
@@ -303,50 +296,53 @@
       },
       {
         "date": "2026-12-06",
-        "x": -0.988,
-        "y": 0.091,
-        "amplitude": 0.992,
+        "x": -1.03,
+        "y": 0.03,
+        "amplitude": 1.03,
         "phase": 8
       },
       {
         "date": "2026-12-07",
-        "x": -1.074,
-        "y": 0.01,
-        "amplitude": 1.074,
-        "phase": 8
+        "x": -1.112,
+        "y": -0.043,
+        "amplitude": 1.112,
+        "phase": 1
       },
       {
         "date": "2026-12-08",
-        "x": -1.142,
-        "y": -0.134,
-        "amplitude": 1.15,
+        "x": -1.177,
+        "y": -0.169,
+        "amplitude": 1.189,
         "phase": 1
       },
       {
         "date": "2026-12-09",
-        "x": -1.215,
-        "y": -0.189,
-        "amplitude": 1.229,
+        "x": -1.243,
+        "y": -0.217,
+        "amplitude": 1.262,
+        "phase": 1
+      },
+      {
+        "date": "2026-12-10",
+        "x": -1.239,
+        "y": -0.278,
+        "amplitude": 1.27,
         "phase": 1
       }
     ]
   },
   "enso": {
-    "nino34_weekly": 3.5,
-    "weekly_as_of": "2026-12-02",
+    "nino34_weekly": 3.6,
+    "weekly_as_of": "2026-12-09",
     "oni": 2.73,
     "oni_season": "SON 2026",
     "state": "El Ni\u00f1o",
     "strength": "very strong",
     "weekly_state": "very strong El Ni\u00f1o",
-    "change_4w": 0.2,
+    "change_4w": 0.4,
     "stale": false,
     "source": "NOAA CPC (OISST, 1991-2020 base)",
     "trail": [
-      {
-        "date": "2026-06-10",
-        "nino34": 1.5
-      },
       {
         "date": "2026-06-17",
         "nino34": 1.7
@@ -446,13 +442,17 @@
       {
         "date": "2026-12-02",
         "nino34": 3.5
+      },
+      {
+        "date": "2026-12-09",
+        "nino34": 3.6
       }
     ]
   },
   "change_7d": {
-    "ao": 0.216,
-    "nao": -1.218,
-    "pna": -0.256,
+    "ao": 0.934,
+    "nao": -0.708,
+    "pna": -0.178,
     "epo": -0.171
   },
   "status": "success"
