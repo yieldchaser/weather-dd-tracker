@@ -1,15 +1,15 @@
 {
-  "timestamp": "2026-12-14T17:23:58.877569Z",
+  "timestamp": "2026-12-14T23:21:05.869781Z",
   "ao": 0.086,
   "nao": 0.036,
   "pna": 0.962,
-  "epo": 0.924,
-  "composite_score": 46,
+  "epo": 0.331,
+  "composite_score": 51,
   "as_of": {
     "AO": "2026-12-12",
     "NAO": "2026-12-12",
     "PNA": "2026-12-12",
-    "EPO": "2026-12-10"
+    "EPO": "2026-12-11"
   },
   "stale_indices": [],
   "sources": {
@@ -28,14 +28,14 @@
     },
     {
       "year": 2018,
-      "distance": 1.38,
+      "distance": 1.33,
       "window": "Dec 15\u2013Feb 12",
       "next30_hdd_anomaly": -4.2,
       "next31_60_hdd_anomaly": 1.2
     },
     {
       "year": 2020,
-      "distance": 1.66,
+      "distance": 1.56,
       "window": "Dec 15\u2013Feb 12",
       "next30_hdd_anomaly": -0.8,
       "next31_60_hdd_anomaly": 0.3
@@ -453,7 +453,7 @@
     "ao": 0.934,
     "nao": -0.708,
     "pna": -0.178,
-    "epo": -0.171
+    "epo": -0.31
   },
   "status": "success"
 }
