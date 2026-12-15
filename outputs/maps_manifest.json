@@ -575,6 +575,27 @@
     ],
     "ECMWF_ENS": [
         {
+            "latest": "20261215_00",
+            "file": "ECMWF_ENS_shift_20261215_00_vs_20261214_12.gif",
+            "kind": "shift",
+            "previous": "20261214_12",
+            "hours": 12
+        },
+        {
+            "latest": "20261215_00",
+            "file": "ECMWF_ENS_shift_20261215_00_vs_20261214_00.gif",
+            "kind": "shift",
+            "previous": "20261214_00",
+            "hours": 24
+        },
+        {
+            "latest": "20261215_00",
+            "file": "ECMWF_ENS_shift_20261215_00_vs_20261213_12.gif",
+            "kind": "shift",
+            "previous": "20261213_12",
+            "hours": 36
+        },
+        {
             "latest": "20261214_12",
             "file": "ECMWF_ENS_anom_20261214_12.gif",
             "kind": "anom"
