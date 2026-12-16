@@ -88,7 +88,9 @@ def dispatch(wf):
 
 
 STALL_AFTER = dt.timedelta(hours=3)
+STALL_CONFIRM_TICKS = 2
 _last_stall_alert = None
+_stall_streak = 0
 
 
 def _telegram(text):
@@ -102,23 +104,43 @@ def _telegram(text):
     urllib.request.urlopen(r, timeout=30).read()
 
 
+def _latest_poller_success():
+    """Return UTC timestamp of the newest completed successful daily_run.yml
+    on main. Queries per_page=20 without status=success first (and takes max
+    updated_at) so a GitHub API per_page=1 / status=success ordering or replica
+    glitch cannot return a stale run from hours earlier."""
+    runs = _req("GET", f"{API}/daily_run.yml/runs?branch=main&per_page=20").get("workflow_runs", [])
+    ok = [r for r in runs if r.get("conclusion") == "success" and r.get("updated_at")]
+    if not ok:
+        ok = _req("GET", f"{API}/daily_run.yml/runs?branch=main&status=success&per_page=10").get("workflow_runs", [])
+    times = [dt.datetime.fromisoformat(r["updated_at"].replace("Z", "+00:00"))
+             for r in ok if r.get("updated_at")]
+    return max(times) if times else None
+
+
 def check_stall(now):
     """The poller's own health checks cannot report a poller that never
     finishes (2026-11-26/27: every run hit its time limit while EIA hung).
     This runs in the separate scheduler job and alerts when no poller run has
-    succeeded for STALL_AFTER, at most once every 6 h."""
-    global _last_stall_alert
-    runs = _req("GET", f"{API}/daily_run.yml/runs?status=success&per_page=1").get("workflow_runs", [])
-    if not runs:
+    succeeded for STALL_AFTER across STALL_CONFIRM_TICKS consecutive ticks,
+    at most once every 6 h."""
+    global _last_stall_alert, _stall_streak
+    last = _latest_poller_success()
+    if last is None:
         return
-    last = dt.datetime.fromisoformat(runs[0]["updated_at"].replace("Z", "+00:00"))
     if now - last <= STALL_AFTER:
+        _stall_streak = 0
+        return
+    _stall_streak += 1
+    if _stall_streak < STALL_CONFIRM_TICKS:
+        print(f"{now:%H:%M} STALL candidate ({_stall_streak}/{STALL_CONFIRM_TICKS}): "
+              f"last success {last:%b} {last.day} {last:%H:%M} UTC", flush=True)
         return
     if _last_stall_alert and now - _last_stall_alert < dt.timedelta(hours=6):
         return
     hrs = (now - last).total_seconds() / 3600
     msg = (f"🚨 <b>PIPELINE STALLED</b>\nNo poller run has completed for {hrs:.0f} h "
-           f"(last success {last:%b %-d %H:%M} UTC). Model data is not updating.")
+           f"(last success {last:%b} {last.day} {last:%H:%M} UTC). Model data is not updating.")
     print(f"{now:%H:%M} STALL: {hrs:.1f} h since last successful poller run", flush=True)
     try:
         _telegram(msg)

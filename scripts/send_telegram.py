@@ -790,7 +790,7 @@ def _coupling_line(season):
         sm = d.get("summary") or {}
         if d.get("status") != "success" or age > 30 or not sm:
             return ""
-        words = {"pacific": {"positive": "Alaska ridge (cold path open)", "negative": "Pacific low (mild flow)", "neutral": "near normal"},
+        words = {"pacific": {"positive": "Alaska ridge (cold path open)", "negative": "low (mild flow)", "neutral": "near normal"},
                  "atlantic": {"positive": "Greenland block", "negative": "strong jet (mild)", "neutral": "near normal"}}
         bits, states = [], []
         for sec, name in (("pacific", "Pacific"), ("atlantic", "Atlantic")):
