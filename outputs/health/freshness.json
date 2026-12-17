@@ -1,8 +1,10 @@
 {
  "script": "feed freshness",
- "status": "ok",
- "error": "",
- "stale": [],
- "fresh_count": 32,
- "timestamp": "2026-12-17T17:34:54.952168+00:00"
+ "status": "failed",
+ "error": "AIGEFS 16/12z is 31h old (limit 30h)",
+ "stale": [
+  "AIGEFS 16/12z is 31h old (limit 30h)"
+ ],
+ "fresh_count": 31,
+ "timestamp": "2026-12-17T18:46:42.314948+00:00"
 }
