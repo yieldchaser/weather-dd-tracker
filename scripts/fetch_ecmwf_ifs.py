@@ -25,7 +25,8 @@ Strategy:
 
 import os
 import datetime
-from ecmwf.opendata import Client
+from ecmwf.opendata import Client  # noqa: F401 (import check: fail fast if missing)
+import ecmwf_od
 
 BASE_DIR = "data/ecmwf"
 CYCLES   = ["18", "12", "06", "00"]          # newest -> oldest
@@ -69,7 +70,6 @@ def fetch(max_runs=6):
     # missing from tdd_master (outage recovery while ECMWF still serves them).
     for day_offset in [0, -1, -2, -3]:
         date = (now + datetime.timedelta(days=day_offset)).strftime("%Y%m%d")
-        client = Client(source="ecmwf")
 
         for cycle in CYCLES:
             if runs_fetched >= max_runs:
@@ -93,7 +93,7 @@ def fetch(max_runs=6):
 
             print(f"Trying ECMWF IFS HRES: {run_id} (CONUS area only)")
             try:
-                client.retrieve(
+                ecmwf_od.retrieve(
                     model="ifs",
                     stream="oper",
                     type="fc",

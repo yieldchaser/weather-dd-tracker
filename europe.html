@@ -202,6 +202,20 @@
                 <div class="panel-note">Ensemble-mean 2 m temperature vs 1991-2020 ERA5 city normals for the selected model's latest run, by country and day; window columns are averages. Blue = colder than normal. Wt = share of the heating-gas weight. Rows sorted by weight.</div>
             </div>
 
+            <h2 class="section-title has-tooltip" data-tooltip-key="Wind stress">Wind drought &amp; Dunkelflaute stress (NW Europe gas-for-power)</h2>
+            <div class="panel" id="wsPanel">
+                <div class="stats" id="wsStats"></div>
+                <div style="position:relative; height:260px;"><canvas id="wsWindChart"></canvas></div>
+                <div style="position:relative; height:220px; margin-top:10px;"><canvas id="wsStressChart"></canvas></div>
+                <div class="panel-note" id="wsNote">Top: NW Europe / North Sea wind fleet capacity-factor proxy (ECMWF IFS ENS 100 m wind at 11 capacity-weighted UK, North Sea, German, Dutch, Belgian, Danish and northern French nodes, run through a fleet power curve; mean of all members, whiskers P10-P90). Blue ≥ 42% strong, amber 25-42%, red &lt; 25% wind drought; dashed = 2015-2024 ERA5 normal for the day. Bottom: 0-100 stress = 60% wind shortfall vs normal + 40% cold (heating-HDD anomaly in 30-yr σ, from the ECMWF ENS run above). ◆ = Dunkelflaute day: fleet CF under 25% and heating demand at or above normal. A proxy, not a TSO forecast. Source: scripts/europe/europe_wind_stress.py.</div>
+            </div>
+
+            <h2 class="section-title has-tooltip" data-tooltip-key="ECMWF weekly">ECMWF weekly temperature outlook, weeks 1-6: AIFS-SUBS vs IFS (official charts)</h2>
+            <div class="panel">
+                <div id="ecmwfExtEU"></div>
+                <div class="panel-note">Official ECMWF charts loaded live from charts.ecmwf.int, not computed here. AIFS-SUBS = ECMWF's experimental machine-learning sub-seasonal ensemble (no open data yet); IFS extended ENS = the physics extended-range ensemble. Shading = probability (%) that the week's mean 2 m temperature falls in the chosen part of the model's own climate; 33% = no signal for terciles. Weeks run Monday to Monday.</div>
+            </div>
+
             <h2 class="section-title has-tooltip" data-tooltip-key="Season cumulative">Season cumulative HDD (Sep-Apr)</h2>
             <div class="panel">
                 <div class="stats" id="seasonStats"></div>
@@ -311,6 +325,109 @@
             init();
             fetch('outputs/region_change.json?t=' + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null)
                 .then(rc => { try { renderRegionChange(rc, 'intl', document.getElementById('rcIntl')); } catch (e) { console.error('region change', e); } });
+            fetch('outputs/europe/wind_stress.json?t=' + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null)
+                .then(ws => { WS = ws; try { renderWindStress(); } catch (e) { console.error('wind stress', e); } });
+        }
+
+        // ── Wind drought & Dunkelflaute stress (outputs/europe/wind_stress.json) ──
+        let WS = null, wsWindChart = null, wsStressChart = null;
+        function renderWindStress() {
+            const panel = document.getElementById('wsPanel');
+            if (!panel) return;
+            const t0 = today();
+            const days = ((WS && WS.days) || []).filter(d => d.date >= t0);
+            const stats = document.getElementById('wsStats');
+            if (!days.length) {
+                stats.innerHTML = 'Wind stress data not available yet; it builds with the Europe Weather workflow.';
+                [wsWindChart, wsStressChart].forEach(c => c && c.destroy()); wsWindChart = wsStressChart = null;
+                return;
+            }
+            const th = WS.thresholds || { drought_cf: 0.25, strong_cf: 0.42 };
+            const pct = v => v === null || v === undefined ? null : Math.round(v * 1000) / 10;
+            const lbl = days.map(d => { const x = new Date(d.date + 'T00:00:00Z'); return `${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][x.getUTCDay()]} ${x.getUTCDate()} ${MON[x.getUTCMonth()]}`; });
+            const col = d => d.cf < th.drought_cf ? '#d63e3e' : (d.cf < th.strong_cf ? '#e0a020' : '#2f86c8');
+            const drought = days.filter(d => d.cf < th.drought_cf), dunkel = days.filter(d => d.dunkelflaute);
+            const pk = days.filter(d => d.stress !== null).reduce((a, d) => (!a || d.stress > a.stress) ? d : a, null);
+            const avg = days.reduce((s, d) => s + d.cf, 0) / days.length;
+            const avgN = days.filter(d => d.cf_normal).reduce((s, d, _, a) => s + d.cf_normal / a.length, 0);
+            stats.innerHTML = `Mean fleet CF <b>${pct(avg)}%</b> vs normal ${pct(avgN)}% · drought days (&lt;25%) <b>${drought.length}</b>` +
+                ` · Dunkelflaute days <b>${dunkel.length}</b>` + (pk ? ` · peak stress <b>${pk.stress}</b> on ${lbl[days.indexOf(pk)]}` : '') +
+                `<br><span style="font-size:0.72rem;color:#7c868f;">Wind: ${WS.wind_model}, newest run on Open-Meteo ${WS.wind_run ? runLabel(WS.wind_run) : ''}${WS.wind_run && /_(06|18)$/.test(WS.wind_run) ? ' (06/18z runs reach day 6; later days from the previous 00/12z run)' : ''} (${WS.members} members) · HDD: ${WS.hdd_model} ${WS.hdd_run ? runLabel(WS.hdd_run) : ''} · generated ${String(WS.generated_utc).replace('T', ' ')} UTC</span>`;
+            const tick = { color: '#c5c6c7', font: { size: 10 } }, grid = { color: '#2a3642' };
+            const whisker = {
+                id: 'wsWhisker',
+                afterDatasetsDraw(ch) {
+                    const m = ch.getDatasetMeta(0), y = ch.scales.y, c = ch.ctx;
+                    c.save(); c.strokeStyle = 'rgba(230,230,230,0.7)'; c.lineWidth = 1;
+                    m.data.forEach((b, i) => {
+                        const d = days[i], y1 = y.getPixelForValue(pct(d.cf_p10)), y2 = y.getPixelForValue(pct(d.cf_p90));
+                        c.beginPath(); c.moveTo(b.x, y1); c.lineTo(b.x, y2); c.moveTo(b.x - 4, y1); c.lineTo(b.x + 4, y1); c.moveTo(b.x - 4, y2); c.lineTo(b.x + 4, y2); c.stroke();
+                    });
+                    c.fillStyle = '#e0e0e0'; c.font = 'bold 10px sans-serif'; c.textAlign = 'center';
+                    m.data.forEach((b, i) => c.fillText(Math.round(pct(days[i].cf)) + '%', b.x - 12, b.y - 3));
+                    c.restore();
+                }
+            };
+            if (wsWindChart) wsWindChart.destroy();
+            wsWindChart = new Chart(document.getElementById('wsWindChart'), {
+                type: 'bar',
+                data: {
+                    labels: lbl, datasets: [
+                        { label: 'Fleet CF (ens mean)', data: days.map(d => pct(d.cf)), backgroundColor: days.map(col), order: 2 },
+                        { type: 'line', label: 'ERA5 2015-2024 normal', data: days.map(d => pct(d.cf_normal)), borderColor: '#9aa4ad', borderDash: [6, 4], pointRadius: 0, borderWidth: 1.5, order: 1 },
+                        { type: 'line', label: 'Drought (<25%)', data: days.map(() => th.drought_cf * 100), borderColor: 'rgba(214,62,62,0.7)', borderDash: [2, 3], pointRadius: 0, borderWidth: 1, order: 1 }
+                    ]
+                },
+                plugins: [whisker],
+                options: {
+                    responsive: true, maintainAspectRatio: false, animation: false,
+                    interaction: { mode: 'index', intersect: false },
+                    plugins: {
+                        legend: { labels: { color: '#c5c6c7', boxWidth: 18, font: { size: 10 } } },
+                        tooltip: { callbacks: {
+                            label: c => c.datasetIndex === 0 ? `Fleet CF ${c.parsed.y.toFixed(1)}% (P10-P90 ${pct(days[c.dataIndex].cf_p10)}-${pct(days[c.dataIndex].cf_p90)}%)` : `${c.dataset.label}: ${c.parsed.y.toFixed(1)}%`,
+                            footer: it => { const d = days[it[0].dataIndex]; return `${Math.round(d.p_drought * 100)}% of members under 25%`; }
+                        } }
+                    },
+                    scales: { x: { ticks: tick, grid }, y: { min: 0, max: 100, ticks: tick, grid, title: { display: true, text: 'Wind CF proxy (%)', color: '#c5c6c7' } } }
+                }
+            });
+            const bands = {
+                id: 'wsBands',
+                beforeDraw(ch) {
+                    const ca = ch.chartArea, y = ch.scales.y, c = ch.ctx;
+                    [[0, 45, 'rgba(60,160,90,0.08)', 'LOW'], [45, 70, 'rgba(224,160,32,0.09)', 'MODERATE'], [70, 100, 'rgba(214,62,62,0.10)', 'HIGH DUNKELFLAUTE RISK']].forEach(([a, b, f, t]) => {
+                        c.save(); c.fillStyle = f; c.fillRect(ca.left, y.getPixelForValue(b), ca.right - ca.left, y.getPixelForValue(a) - y.getPixelForValue(b));
+                        c.fillStyle = '#7c868f'; c.font = '9px sans-serif'; c.fillText(t, ca.left + 6, y.getPixelForValue(b) + 11); c.restore();
+                    });
+                }
+            };
+            if (wsStressChart) wsStressChart.destroy();
+            const hddU = UI.unit === 'C' ? 'HDD °C' : 'HDD °F';
+            wsStressChart = new Chart(document.getElementById('wsStressChart'), {
+                type: 'line',
+                data: { labels: lbl, datasets: [{
+                    label: 'Stress index (0-100)', data: days.map(d => d.stress), borderColor: '#e8e8e8', backgroundColor: days.map(d => d.dunkelflaute ? '#d63e3e' : '#e8e8e8'),
+                    pointStyle: days.map(d => d.dunkelflaute ? 'rectRot' : 'rect'), pointRadius: days.map(d => d.dunkelflaute ? 7 : 4), borderWidth: 2, spanGaps: false
+                }] },
+                plugins: [bands],
+                options: {
+                    responsive: true, maintainAspectRatio: false, animation: false,
+                    plugins: {
+                        legend: { labels: { color: '#c5c6c7', boxWidth: 18, font: { size: 10 } } },
+                        tooltip: { callbacks: {
+                            label: c => `Stress ${c.parsed.y}` + (days[c.dataIndex].dunkelflaute ? ' · DUNKELFLAUTE' : ''),
+                            afterLabel: c => {
+                                const d = days[c.dataIndex];
+                                const an = (d.hdd !== null && d.hdd_normal !== null) ? U(d.hdd - d.hdd_normal) : null;
+                                return [`Wind shortfall vs normal: ${d.wind_deficit === null ? 'n/a' : Math.round(d.wind_deficit * 100) + '%'}`,
+                                        `Heating demand: ${d.hdd === null ? 'n/a' : U(d.hdd).toFixed(1)} ${hddU} (${an === null ? 'n/a' : (an >= 0 ? '+' : '') + an.toFixed(1)} vs 30y)`];
+                            }
+                        } }
+                    },
+                    scales: { x: { ticks: tick, grid }, y: { min: 0, max: 100, ticks: tick, grid, title: { display: true, text: 'Stress (0-100)', color: '#c5c6c7' } } }
+                }
+            });
         }
 
         // ── Day-over-day change by region (outputs/region_change.json) ──
@@ -410,6 +527,7 @@
             renderMatrix();
             renderCountries();
             renderSeason();
+            if (WS) renderWindStress();   // unit toggle changes its HDD tooltip
         }
 
         function renderCards() {
@@ -688,6 +806,8 @@
             "Daily outlook": { title: "Daily HDD outlook", body: "Ensemble-mean daily HDD (line) with the comparison run (dashed), normals (dotted) and, on the right axis, the run change per day (bars). Shaded columns mark the 1-5, 6-10 and 11-15 day windows." },
             "Run-to-run change": { title: "Run-to-run change by window", body: "Every model's change on identical calendar windows, so rows compare like for like. Superscripts show days covered when a run is shorter than the window. The last column is the latest run's days 1-15 total against the 30-year normal." },
             "Country anomaly": { title: "Country temperature anomaly", body: "Ensemble-mean 2 m temperature minus the 1991-2020 ERA5 normal for each country's load centres, by day and window. Blue = colder than normal. WT = the country's share of the heating-gas weight; a 0.4% country shows as &lt;1%." },
+            "Wind stress": { title: "Wind drought &amp; Dunkelflaute stress", body: "When NW Europe's wind fleet goes quiet in cold weather, gas plants fill the gap, so gas-for-power burn and TTF/NBP risk rise together. Top chart: a capacity-weighted wind capacity-factor proxy from every ECMWF IFS ENS member, against the ERA5 2015-2024 normal for the day (about 48% in mid-winter). Bottom chart: 0-100 stress = 60% x the share of normal wind missing + 40% x cold (0.5 = normal heating demand, 1 = one standard deviation colder or more). A Dunkelflaute day (◆) needs both: fleet CF under 25% and heating demand at or above the 30-year normal. Proxy only: no solar, interconnector, nuclear or outage information." },
+            "ECMWF weekly": { title: "ECMWF weekly temperature outlook", body: "ECMWF's own weekly probability maps for weeks 1-6, fetched live from charts.ecmwf.int. Toggle AIFS-SUBS (experimental AI sub-seasonal model, otherwise not publicly available) against the IFS extended-range ensemble. <strong>Colder third</strong> above about 50% across NW and Central Europe is a meaningful cold (TTF-supportive) signal; 33% = no signal. Images are ECMWF's, unmodified, CC BY 4.0." },
             "Season cumulative": { title: "Season cumulative HDD", body: "HDD accumulated since 1 September for each season, with the current season observed (solid) and the selected model's forecast (dashed). Rank counts from whichever end is nearer, so a mild season reads as '#2 warmest' rather than '#18 coldest'." }
         };
         (function () {
@@ -707,6 +827,8 @@
             window.addEventListener("scroll", hide, { passive: true });
         })();
     </script>
+    <script src="js/ecmwf_extended.js"></script>
+    <script>mountEcmwfExtended(document.getElementById('ecmwfExtEU'), { projection: 'opencharts_europe' });</script>
 </body>
 
 </html>

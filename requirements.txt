@@ -16,6 +16,9 @@ cfgrib
 eccodes>=0.4.4
 ecmwf-opendata>=0.3.3
 kaggle
+# kaggle 2.2.x imports six but does not declare it; without it the CLI
+# crashes on import and every 00z/12z Kaggle AI push failed (Dec 2026).
+six
 cartopy
 imageio
 zarr>=3.0.0

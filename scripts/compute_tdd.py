@@ -590,6 +590,9 @@ _MODELS = [
     # alone and began rejecting HGEFS (HTTP 400) on 2026-11-28, freezing both.
     ("AIGFS",      "data/aigfs_grib", "generic",     {"prefix": "aigfs."}),
     ("HGEFS",      "data/hgefs_grib", "generic",     {"prefix": "hgefs."}),
+    # AIGEFS ensemble mean from NOMADS: Open-Meteo stopped serving it after
+    # 2026-12-16 12z. A run Open-Meteo did serve keeps that copy (guard below).
+    ("AIGEFS",     "data/aigefs_grib", "generic",    {"prefix": "aigefs."}),
     ("GEFS",       "data/gefs",       "generic",     {}),
     ("ICON",       "data/icon",       "generic",     {}),
     ("CMC_ENS",    "data/cmc_ens",    "external",    {}),
@@ -626,7 +629,7 @@ def process_all():
             out = Path(folder) / f"{run_id}_tdd.csv"
             if out.exists():
                 continue  # already computed this run
-            if model in ("AIGFS", "HGEFS") and run_id in _stored_runs(model):
+            if model in ("AIGFS", "HGEFS", "AIGEFS") and run_id in _stored_runs(model):
                 continue  # already stored from Open-Meteo; one method per run
             print(f"\nProcessing: {run_id} ({model})")
             if proc == "ecmwf":
@@ -646,6 +649,11 @@ def process_all():
             df["model"]  = model
             df["run_id"] = run_id
             df["calc_version"] = CALC_VERSION
+            if folder == "data/aigefs_grib":
+                # NOAA's own 31-member ensemble mean (ensstat ...sfc.avg). Stamp
+                # it like the Open-Meteo member average, or merge_tdd archives
+                # it as a control-member-only run.
+                df["ens_members"] = 31
             
             # Apply dynamic sensitivity
             rolling_coeff = load_rolling_coeff()
