@@ -576,6 +576,11 @@
     "ECMWF_ENS": [
         {
             "latest": "20261219_00",
+            "file": "ECMWF_ENS_anom_20261219_00.gif",
+            "kind": "anom"
+        },
+        {
+            "latest": "20261219_00",
             "file": "ECMWF_ENS_shift_20261219_00_vs_20261218_12.gif",
             "kind": "shift",
             "previous": "20261218_12",
@@ -620,11 +625,6 @@
             "kind": "shift",
             "previous": "20261217_00",
             "hours": 36
-        },
-        {
-            "latest": "20261218_00",
-            "file": "ECMWF_ENS_anom_20261218_00.gif",
-            "kind": "anom"
         },
         {
             "latest": "20261218_00",
