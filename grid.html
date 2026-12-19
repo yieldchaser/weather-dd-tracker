@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Power Grid Monitor</title>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔥</text></svg>">
+    <link rel="icon" type="image/svg+xml" href="favicon-grid.svg">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.js"></script>
     <style>
@@ -552,6 +552,7 @@
             border-bottom-color: var(--accent);
         }
     </style>
+    <script src="js/icons.js"></script>
 </head>
 
 <body>
@@ -1414,8 +1415,8 @@
                         cont.style.display = "block";
                         let risk = Math.round(data.combined_drought_prob_7d * 100);
                         let loss = formatNum(data.gas_displacement_loss_gw, 1, true);
-                        const sigDot = String(data.signal).includes('BULL') ? '🟢' : (String(data.signal).includes('BEAR') ? '🔴' : '⚪');
-                        badge.innerHTML = `☀️💨 COMBINED RENEWABLE DROUGHT: ${risk}% risk (${data.combined_drought_days_7d}/7 days) | Gas backfill (7-day avg): ${loss} GW vs climo | Signal: ${data.signal} ${sigDot}`;
+                        const sigDot = String(data.signal).includes('BULL') ? ICO.bull : (String(data.signal).includes('BEAR') ? ICO.bear : ICO.neutral);
+                        badge.innerHTML = `${ICO.sun}${ICO.wind} COMBINED RENEWABLE DROUGHT: ${risk}% risk (${data.combined_drought_days_7d}/7 days) | Gas backfill (7-day avg): ${loss} GW vs climo | Signal: ${data.signal} ${sigDot}`;
                         
                         if (typeof TOOLTIPS !== "undefined" && TOOLTIPS["Combined Renewable Drought"]) {
                             TOOLTIPS["Combined Renewable Drought"].body = `Current Risk: <strong>${risk}%</strong> (${data.combined_drought_days_7d}/7 days forecast drought).<br>Gas backfill needed: <strong>${loss} GW</strong> (7-day mean renewable shortfall vs smoothed climatology; positive = gas must cover the gap).<br>Signal: <strong>${data.signal}</strong>.<br><br>Occurs when both wind and solar output fall significantly below normal simultaneously, forcing heavy natural gas power burn dispatch.`;
@@ -1433,18 +1434,18 @@
             // a wind drought means more gas burn (bullish), a strong wind
             // surplus means less (bearish).
             let badgeColor = "var(--neutral)";
-            let biasLbl = "NEUTRAL ⚪";
+            let biasLbl = "NEUTRAL " + ICO.neutral;
             const anomToday = droughtJSON.anomaly_today || 0;  // pp of capacity factor vs normal
-            if (p16 >= 0.60) { badgeColor = "var(--bullish)"; biasLbl = "STRONG BULL 🟢"; }
-            else if (p16 >= 0.35) { badgeColor = "var(--bullish)"; biasLbl = "MODERATE BULL 🟢"; }
-            else if (p16 > 0.20) { badgeColor = "var(--bullish)"; biasLbl = "MILD BULL 🟢"; }
-            else if (p16 < 0.15 && anomToday > 5.0) { badgeColor = "var(--bearish)"; biasLbl = "BEARISH (windy) 🔴"; }
+            if (p16 >= 0.60) { badgeColor = "var(--bullish)"; biasLbl = "STRONG BULL " + ICO.bull; }
+            else if (p16 >= 0.35) { badgeColor = "var(--bullish)"; biasLbl = "MODERATE BULL " + ICO.bull; }
+            else if (p16 > 0.20) { badgeColor = "var(--bullish)"; biasLbl = "MILD BULL " + ICO.bull; }
+            else if (p16 < 0.15 && anomToday > 5.0) { badgeColor = "var(--bearish)"; biasLbl = "BEARISH (windy) " + ICO.bear; }
             
             let pdToday = droughtJSON.peak_drought_today ? " <span style='color:var(--bearish)'>[PEAK DROUGHT]</span>" : "";
             
             badgeEl.style.borderColor = badgeColor;
             let cf = (droughtJSON.worst_cf_pct || 0).toFixed(1);
-            badgeEl.innerHTML = `⚡ WIND DROUGHT RISK (16d): ${Math.round(p16*100)}% | Worst: ${droughtJSON.worst_day} (${cf}% CF)${pdToday} | Bias: ${biasLbl}`;
+            badgeEl.innerHTML = `${ICO.bolt} WIND DROUGHT RISK (16d): ${Math.round(p16*100)}% | Worst: ${droughtJSON.worst_day} (${cf}% CF)${pdToday} | Bias: ${biasLbl}`;
 
             if (typeof TOOLTIPS !== "undefined" && TOOLTIPS["Forward Wind Forecast"]) {
                 TOOLTIPS["Forward Wind Forecast"].body = `16-Day Drought Risk: <strong>${Math.round(p16*100)}%</strong>.<br>Worst Day: <strong>${droughtJSON.worst_day}</strong> (${cf}% Capacity Factor).<br>Current Bias: <strong>${biasLbl}</strong>.<br><br>Displays forward wind generation forecast across GFS, ECMWF, and ICON models scaled to 110 GW national capacity. Solid red lines/shading highlight wind drought events.`;
@@ -1480,7 +1481,7 @@
             if (risk > 30) badgeColor = "var(--solar-accent)";
 
             badgeEl.style.borderColor = badgeColor;
-            badgeEl.innerHTML = `☀️ SOLAR DROUGHT RISK (${nDays}d): ${risk}% (${droughtCount}/${nDays} days below normal) | Model: GFS`;
+            badgeEl.innerHTML = `${ICO.sun} SOLAR DROUGHT RISK (${nDays}d): ${risk}% (${droughtCount}/${nDays} days below normal) | Model: GFS`;
 
             if (typeof TOOLTIPS !== "undefined" && TOOLTIPS["Forward Solar Forecast"]) {
                 TOOLTIPS["Forward Solar Forecast"].body = `${nDays}-day solar drought risk: <strong>${risk}%</strong> (${droughtCount} of ${nDays} GFS forecast days below the seasonal drought threshold).<br><br>Forward solar capacity factor from GHI at 12 utility-scale solar hubs (GFS, ECMWF, HRRR) against the smoothed 30-day climatology. Shaded days are below the threshold. Less solar means more gas burn to fill the gap.`;
@@ -1595,7 +1596,7 @@
                                     let r = byModel[modelKey] ? byModel[modelKey][d] : null;
                                     if (!r || ctx.raw === null) return `${dsLabel}: n/a`;
                                     let cfVal = r[cfCol];
-                                    let icon = (r.drought_flag && modelKey !== 'GFS_CFS') ? ' 🔴' : '';
+                                    let icon = (r.drought_flag && modelKey !== 'GFS_CFS') ? ' (drought day)' : '';
                                     return `${dsLabel}: ${cfVal}% CF → ${ctx.raw.toFixed(1)} GW${icon}`;
                                 }
                             }

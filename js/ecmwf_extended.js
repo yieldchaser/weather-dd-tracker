@@ -3,17 +3,20 @@
 // via CORS). Nothing is stored in the repo and no pipeline step is involved:
 // every view asks ECMWF for the newest run that has the chosen week.
 //
-//   AIFS-SUBS (experimental ML, 101 members, daily 00z) = aifs-extended-pdist-2t
-//   IFS extended-range ENS (physics, "EC46")          = extended-pdist-2t
+//   AIFS-SUBS (experimental ML, 101 members, daily 00z) = aifs-extended-{anomaly,pdist}-2t
+//   IFS extended-range ENS (physics, "EC46")          = extended-{anomaly,pdist}-2t
+// Default view is the weekly mean anomaly (red = warmer than normal, blue =
+// colder); the probability (pdist) views colour by probability, not warmth.
 //
 // Usage: mountEcmwfExtended(element, { projection: 'opencharts_north_america' })
 (function () {
     const API = 'https://charts.ecmwf.int/opencharts-api/v1';
     const MODELS = [
-        { id: 'aifs-extended-pdist-2t', label: 'AIFS-SUBS (ML, experimental)' },
-        { id: 'extended-pdist-2t', label: 'IFS extended ENS (physics)' },
+        { id: 'aifs-extended-pdist-2t', anom: 'aifs-extended-anomaly-2t', label: 'AIFS-SUBS (ML, experimental)' },
+        { id: 'extended-pdist-2t', anom: 'extended-anomaly-2t', label: 'IFS extended ENS (physics)' },
     ];
     const OUTCOMES = [
+        { q: 'anom', label: 'Warm / cold vs normal', anom: true, hint: 'weekly mean 2 m temperature vs the model\'s own normal for the time of year (°C)' },
         { q: '1:3', label: 'Colder third', cold: true, base: 33, hint: 'chance the week lands in the coldest third of weeks for the time of year' },
         { q: '3:3', label: 'Warmer third', cold: false, base: 33, hint: 'chance the week lands in the warmest third of weeks for the time of year' },
         { q: '1:10', label: 'Coldest 10%', cold: true, base: 10, hint: 'chance of a week in the coldest 10% for the time of year' },
@@ -22,10 +25,17 @@
     const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
     const H = 3600e3;
     const fmt = t => { const d = new Date(t); return `${['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d.getUTCDay()]} ${d.getUTCDate()} ${MON[d.getUTCMonth()]}`; };
-    const schemaCache = {};
+    const schemaCache = {}, chartCache = {};
+    const sleep = ms => new Promise(res => setTimeout(res, ms));
 
     async function getJSON(url) {
-        const r = await fetch(url);
+        let r;
+        // ECMWF answers 429 "Too many requests" to bursts: wait and retry twice.
+        for (let i = 0; ; i++) {
+            r = await fetch(url);
+            if (r.status !== 429 || i >= 2) break;
+            await sleep(3000 * (i + 1));
+        }
         let j = null;
         try { j = await r.json(); } catch (e) { /* non-JSON error page */ }
         if (!r.ok) throw new Error((j && JSON.stringify(j).slice(0, 200)) || ('HTTP ' + r.status));
@@ -60,13 +70,20 @@
 
     // Newest run that already has this week (a run is listed before all its
     // steps are drawn, so fall back up to two runs).
-    async function chart(product, valid, projection, q) {
+    function chart(product, valid, projection, q) {
+        const k = [product, valid, projection, q].join('|');
+        if (!chartCache[k]) chartCache[k] = chartUncached(product, valid, projection, q).catch(e => { delete chartCache[k]; throw e; });
+        return chartCache[k];
+    }
+
+    async function chartUncached(product, valid, projection, q) {
         const sc = await schema(product);
         let last = null;
         for (const base of sc.bases.slice(0, 3)) {
             const step = (Date.parse(valid) - Date.parse(base)) / H;
             if (!sc.steps.includes(step)) continue;
-            const qs = new URLSearchParams({ base_time: base, valid_time: valid, projection, quantile: q, format: 'png' });
+            const qs = new URLSearchParams({ base_time: base, valid_time: valid, projection, format: 'png' });
+            if (q !== 'anom') qs.set('quantile', q);
             try {
                 const j = await getJSON(`${API}/products/${product}/?${qs}`);
                 const href = j && j.data && j.data.link && j.data.link.href;
@@ -83,25 +100,29 @@
     window.mountEcmwfExtended = function (el, opts) {
         if (!el) return;
         const projection = (opts && opts.projection) || 'opencharts_north_america';
-        const key = 'ecmwf_ext_' + projection;
-        let st = { model: MODELS[0].id, q: '1:3', valid: null };
+        const key = 'ecmwf_ext2_' + projection;   // v2: default view became the anomaly map
+        let st = { model: MODELS[0].id, q: 'anom', valid: null };
         try { st = Object.assign(st, JSON.parse(localStorage.getItem(key) || '{}')); } catch (e) { }
         if (!MODELS.some(m => m.id === st.model)) st.model = MODELS[0].id;
-        if (!OUTCOMES.some(o => o.q === st.q)) st.q = '1:3';
+        if (!OUTCOMES.some(o => o.q === st.q)) st.q = 'anom';
         el.innerHTML = `
             <div class="ece-ctl" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px;"></div>
             <div class="ece-wk" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px;"></div>
             <div class="ece-cap" style="font-size:0.78rem;color:#c5c6c7;margin-bottom:6px;min-height:1.1em;"></div>
-            <div style="background:#fff;border-radius:4px;text-align:center;min-height:120px;"><img class="ece-img" alt="" style="max-width:100%;max-height:680px;width:auto;height:auto;display:none;border-radius:4px;"></div>
+            <div class="ece-box" style="background:#fff;border-radius:4px;text-align:center;min-height:120px;display:none;"><img class="ece-img" alt="" style="max-width:100%;max-height:680px;width:auto;height:auto;display:none;border-radius:4px;"></div>
             <div class="ece-msg" style="font-size:0.8rem;color:#c5c6c7;padding:10px 0;display:none;"></div>`;
         const ctl = el.querySelector('.ece-ctl'), wk = el.querySelector('.ece-wk'), cap = el.querySelector('.ece-cap'),
-              img = el.querySelector('.ece-img'), msg = el.querySelector('.ece-msg');
+              img = el.querySelector('.ece-img'), msg = el.querySelector('.ece-msg'), box = el.querySelector('.ece-box');
         const pill = (txt, on, title) => `<button type="button" class="ece-pill" title="${title || ''}" style="cursor:pointer;font-size:0.75rem;padding:4px 9px;border-radius:12px;border:1px solid ${on ? '#66fcf1' : '#45525e'};background:${on ? 'rgba(102,252,241,0.15)' : 'transparent'};color:${on ? '#fff' : '#c5c6c7'};">${txt}</button>`;
         let token = 0, playing = false, timer = null;
         const stop = () => { playing = false; clearTimeout(timer); timer = null; };
         const save = () => { try { localStorage.setItem(key, JSON.stringify(st)); } catch (e) { } };
         const fail = (why) => {
+            stop();
+            const p0 = wk.querySelector('.ece-pill');
+            if (p0 && /Pause/.test(p0.textContent)) p0.textContent = '▶ Play weeks';
             img.style.display = 'none';
+            box.style.display = 'none';
             msg.style.display = 'block';
             msg.innerHTML = `ECMWF chart not available right now (${String(why).slice(0, 140)}). It is on <a href="https://charts.ecmwf.int/?query=extended" target="_blank" rel="noopener" style="color:#66fcf1;">charts.ecmwf.int</a>.`;
         };
@@ -115,8 +136,10 @@
                 if (i < MODELS.length) st.model = MODELS[i].id; else st.q = OUTCOMES[i - MODELS.length].q;
                 save(); render();
             });
+            const o = OUTCOMES.find(x => x.q === st.q), m = MODELS.find(x => x.id === st.model);
+            const product = o.anom ? m.anom : m.id;
             let weeks;
-            try { weeks = weeksFor(await schema(st.model)); } catch (e) { if (my === token) { wk.innerHTML = ''; fail(e.message); } return; }
+            try { weeks = weeksFor(await schema(product)); } catch (e) { if (my === token) { wk.innerHTML = ''; fail(e.message); } return; }
             if (my !== token) return;
             if (!weeks.length) { wk.innerHTML = ''; fail('no forecast weeks listed'); return; }
             if (!weeks.includes(st.valid)) st.valid = weeks[0];
@@ -127,26 +150,29 @@
                 stop(); st.valid = weeks[i - 1]; save(); render();
             });
             const next = weeks[(weeks.indexOf(st.valid) + 1) % weeks.length];
-            const o = OUTCOMES.find(x => x.q === st.q), m = MODELS.find(x => x.id === st.model);
             cap.textContent = 'Loading from ECMWF…';
             msg.style.display = 'none';
             try {
-                const c = await chart(st.model, st.valid, projection, st.q);
+                const c = await chart(product, st.valid, projection, st.q);
                 if (my !== token) return;
                 img.onload = () => {
                     if (my !== token) return;
+                    box.style.display = 'block';
                     img.style.display = 'inline-block';
                     if (playing) {
-                        // warm the next frame, then advance (ECMWF draws each week as its own PNG)
-                        chart(st.model, next, projection, st.q).then(n => { new Image().src = n.href; }).catch(() => { });
-                        timer = setTimeout(() => { if (playing && my === token) { st.valid = next; render(); } }, 2500);
+                        // warm the next frame (cached, so the step reuses it), then advance;
+                        // 4 s per week keeps well under ECMWF's request rate limit
+                        chart(product, next, projection, st.q).then(n => { new Image().src = n.href; }).catch(() => { });
+                        timer = setTimeout(() => { if (playing && my === token) { st.valid = next; render(); } }, 4000);
                     }
                 };
                 img.onerror = () => { if (my === token) fail('image did not load'); };
                 img.alt = `${m.label}: ${o.label}, week ending ${st.valid.slice(0, 10)}`;
                 img.src = c.href;
                 const b = new Date(c.base);
-                const read = o.cold
+                const read = o.anom
+                    ? `<b><span style="color:#ff6b4a;">Red = warmer than normal</span></b> (less heating demand) · <b><span style="color:#5ab8ff;">blue = colder than normal</span></b> (more heating demand) · white = near normal (±1 °C) · dashed line = signal significant`
+                    : o.cold
                     ? `<b style="color:#ffb15c;">Red/orange = cold likely</b> (more heating demand); purple = cold unlikely; ${o.base}% = no signal`
                     : `<b style="color:#ffb15c;">Red/orange = warm likely</b> (less heating demand); purple = warm unlikely; ${o.base}% = no signal`;
                 cap.innerHTML = `<b>${m.label}</b> · ${o.label}: ${o.hint}<br>${read} · run ${fmt(b)} ${String(b.getUTCHours()).padStart(2, '0')}z · ` +
