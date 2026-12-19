@@ -70,6 +70,7 @@ jobs:
           mkdir -p data/hgefs
           mkdir -p data/aigfs_grib
           mkdir -p data/hgefs_grib
+          mkdir -p data/aigefs_grib
           mkdir -p data/aigefs/cities
           mkdir -p data/aifs_ens/cities
           mkdir -p data/ukmo_ens/cities
@@ -126,7 +127,7 @@ jobs:
           # the old range-based window (3-9z / 15-21z) would now double-fire.
           if [[ $HOUR -eq 5 || $HOUR -eq 17 ]]; then
              echo "Major cycle window detected. Triggering Kaggle AI models..."
-             pip install kaggle -q
+             pip install kaggle six -q
              if kaggle kernels push -p scripts/kaggle_env; then
                echo "Kernel push succeeded. Will poll for completion."
                echo "RUN_KAGGLE=true" >> $GITHUB_ENV
@@ -188,7 +189,7 @@ jobs:
           # Add only paths that exist: a single missing pathspec makes `git add`
           # abort entirely, which silently discarded every no-new-data run's
           # grid/burn/outage updates ("Nothing to commit").
-          for p in data/pipeline_state.json outputs/ data/ecmwf/ data/gfs/ data/ecmwf_aifs/ data/ecmwf_ens/ data/ai_models/ data/weights/ data/normals/ data/aigfs/ data/hgefs/ data/aigfs_grib/ data/hgefs_grib/ data/cmc_ens/ data/icon/ data/aigefs/ data/aifs_ens/ data/ukmo_ens/ data/ec46/ data/google_wn2/ data/google_wn3/ data/fourcastnetv2-small/ data/region_temps/ data/map_grids/; do
+          for p in data/pipeline_state.json outputs/ data/ecmwf/ data/gfs/ data/ecmwf_aifs/ data/ecmwf_ens/ data/ai_models/ data/weights/ data/normals/ data/aigfs/ data/hgefs/ data/aigfs_grib/ data/hgefs_grib/ data/aigefs_grib/ data/cmc_ens/ data/icon/ data/aigefs/ data/aifs_ens/ data/ukmo_ens/ data/ec46/ data/google_wn2/ data/google_wn3/ data/fourcastnetv2-small/ data/region_temps/ data/map_grids/; do
             # Skip missing paths; add each path on its own so one failure (git add
             # exits 1 on a fully ignored dir such as data/ecmwf_aifs/) never aborts
             # the step. No check-ignore here: it reports dirs like data/ecmwf_ens/

@@ -138,6 +138,21 @@
         .chg-mode { font-size:0.75rem; padding:3px 6px; }
         .chg-headline { display:flex; flex-wrap:wrap; gap:14px; padding:8px 12px; font-size:0.8rem; color:#c5c6c7; border-bottom:1px solid #2a3642; }
         .chg-headline b { font-size:0.95rem; }
+        .rt-matrix { min-width: max-content; font-size: 0.72rem; color: #c5c6c7; }
+        .rt-row { display: grid; grid-template-columns: 118px var(--rt-cols) 96px; align-items: stretch; }
+        .rt-row > .rt-lab { grid-column: 1; grid-row: 1; padding: 0 8px 0 0; text-align: right; white-space: nowrap; display: flex; align-items: center; justify-content: flex-end; }
+        .rt-row > .rt-tot { grid-row: 1; padding-left: 8px; white-space: nowrap; display: flex; align-items: center; color: #9aa4ad; }
+        .rt-day { grid-row: 1; height: 30px; border-right: 1px solid rgba(11,12,16,0.35); }
+        .rt-day.na { background: repeating-linear-gradient(45deg, #1a2129, #1a2129 3px, #141a20 3px, #141a20 6px); }
+        .rt-wk { grid-row: 1; z-index: 1; display: flex; align-items: center; justify-content: center; pointer-events: none; border-left: 1px dashed rgba(255,255,255,0.35); }
+        .rt-wk span { background: rgba(11,12,16,0.78); color: #fff; font-weight: 700; padding: 1px 5px; border-radius: 3px; }
+        .rt-wk span.part { font-weight: 400; color: #c5c6c7; }
+        .rt-row.latest { outline: 2px solid #e0e0e0; outline-offset: -1px; }
+        .rt-row.latest .rt-lab { font-weight: 700; color: #fff; }
+        .rt-head .rt-wk { border-left: none; color: #c5c6c7; font-weight: 700; }
+        .rt-axis .rt-wk { justify-content: flex-start; color: #8a949e; font-size: 0.68rem; border-left: none; }
+        .rt-legend { display: flex; align-items: center; gap: 8px; font-size: 0.7rem; color: #8a949e; margin: 6px 0 0 118px; }
+        .rt-legend .bar { width: 220px; height: 9px; border-radius: 2px; }
         .chg-table td, .chg-table th { text-align:right; }
         .chg-table td:first-child, .chg-table th:first-child { text-align:left; }
         .chg-table tbody tr { cursor:pointer; }
@@ -1054,6 +1069,37 @@
             </div>
         </div>
 
+        <!-- DATE-LOCKED RUN-TREND MATRIX -->
+        <h2 class="section-title has-tooltip" id="rt-title" data-tooltip-key="Run Trend Matrix">Run-Trend Matrix (date-locked, vs normal)</h2>
+        <div class="chart-section">
+            <div class="chart-controls" style="display:flex; gap:18px; flex-wrap:wrap; align-items:center;">
+                <div><label for="rtModel"><strong>Model: </strong></label><select id="rtModel"></select></div>
+                <div><label for="rtRuns"><strong>Runs: </strong></label>
+                    <select id="rtRuns"><option value="3">3</option><option value="5" selected>5</option><option value="8">8</option></select></div>
+                <div><label for="rtCycle"><strong>Cycles: </strong></label>
+                    <select id="rtCycle"><option value="all">All cycles</option><option value="same">Same cycle as latest</option></select></div>
+                <div><label for="rtNorm"><strong>Normal: </strong></label>
+                    <select id="rtNorm"><option value="30">30-yr</option><option value="10">10-yr</option></select></div>
+            </div>
+        </div>
+        <div id="rtHeadline" class="chg-headline" style="border-bottom:none;"></div>
+        <div class="table-responsive"><div id="rtMatrix" class="rt-matrix"></div></div>
+        <div class="rt-legend" id="rtLegend"></div>
+        <div style="display:flex; flex-wrap:wrap; gap:20px; margin-top:12px;">
+            <div style="flex:1 1 45%; min-width:300px;"><h3 id="rtNearTitle" style="margin:0 0 4px; color:var(--text-br); font-size:0.95rem;"></h3><div style="position:relative; height:250px;"><canvas id="rtNearChart"></canvas></div></div>
+            <div style="flex:1 1 45%; min-width:300px;" id="rtExtWrap"><h3 id="rtExtTitle" style="margin:0 0 4px; color:var(--text-br); font-size:0.95rem;"></h3><div style="position:relative; height:250px;"><canvas id="rtExtChart"></canvas></div></div>
+        </div>
+        <div class="panel-note" style="font-size:0.75rem;color:#888;margin-top:6px;">Each row is one run; each column a calendar date, so a column compares the same day across runs. Cell colour = daily gas-weighted anomaly vs the chosen normal (green = more demand than normal, red = less; full colour at ±<span id="rtScale">10</span>). Number in each block = weekly total anomaly; weeks start on Day 1 (today) and a block a run only partly covers shows its day count. Bottom charts: window totals on the dates every row covers, with the change from the run before.</div>
+        <br>
+
+        <!-- OFFICIAL ECMWF SUB-SEASONAL WEEKLY CHARTS (live from ECMWF OpenCharts) -->
+        <h2 class="section-title has-tooltip" data-tooltip-key="ECMWF Weekly Outlook">ECMWF Weekly Temperature Outlook, Weeks 1-6: AIFS-SUBS vs IFS (official charts)</h2>
+        <div class="chart-section" id="ecmwfExtUS"></div>
+        <div class="panel-note" style="font-size:0.75rem;color:#888;margin-top:6px;">Official ECMWF charts loaded live from charts.ecmwf.int, not computed here. AIFS-SUBS is ECMWF's experimental machine-learning sub-seasonal ensemble (101 members, 46 days, daily 00z); its data is not yet open, so these charts are the only public view of it. IFS extended ENS is the physics model behind our EC46 numbers. Shading = probability (%) that the week's mean 2 m temperature falls in the chosen part of the model's own climate distribution; 33% = no signal for terciles, 10% for deciles. Weeks run Monday to Monday.</div>
+        <script src="js/ecmwf_extended.js"></script>
+        <script>mountEcmwfExtended(document.getElementById('ecmwfExtUS'), { projection: 'opencharts_north_america' });</script>
+        <br>
+
         <!-- MODEL SHIFT MATRIX -->
         <h2 class="section-title has-tooltip" id="shift-title" data-tooltip-key="Consensus Shift">Day-by-Day Model Consensus Shift (GW Degree Days)</h2>
         <div class="table-responsive">
@@ -1425,7 +1471,149 @@
                 try { renderDailyContext(masterData, historicalData); } catch (e) { console.error('daily context', e); }
                 initChart(masterData, vsNormal, mapManifest);
             }
+
+            // 7. Date-locked run-trend matrix
+            if (vsNormal && vsNormal.length > 0) {
+                try { renderRunTrend(vsNormal); } catch (e) { console.error('run trend', e); }
+            }
         }
+
+        // ── Date-locked run-trend matrix (from vs_normal.csv; no new data) ──
+        // Rows = the model's last N runs, columns = calendar dates from Day 1
+        // (today) to the latest run's end. Window totals use only the dates
+        // every row covers, so totals compare like for like.
+        let rtNearChart = null, rtExtChart = null;
+        function renderRunTrend(vsNormal) {
+            const selM = document.getElementById('rtModel'), selR = document.getElementById('rtRuns'),
+                  selC = document.getElementById('rtCycle'), selN = document.getElementById('rtNorm');
+            if (!selM) return;
+            const today = (TIME_TRAVEL_DATE || new Date()).toISOString().substring(0, 10);
+            const byModel = {};
+            vsNormal.forEach(r => {
+                if (!r.model || !r.run_id || !r.date) return;
+                const m = String(r.model), id = String(r.run_id), d = String(r.date);
+                ((byModel[m] = byModel[m] || {})[id] = byModel[m][id] || {})[d] = r;
+            });
+            // Models with a forecast reaching at least 3 days past today and 2+ runs
+            const latestEnd = m => { const ids = Object.keys(byModel[m]).sort(); const last = byModel[m][ids[ids.length - 1]]; return Object.keys(last).sort().pop(); };
+            const models = Object.keys(byModel).filter(m => Object.keys(byModel[m]).length >= 2 && latestEnd(m) >= addDaysISO(today, 2))
+                .sort((a, b) => latestEnd(b).localeCompare(latestEnd(a)) || a.localeCompare(b));
+            if (!models.length) { document.getElementById('rtMatrix').innerHTML = '<div style="color:#888;padding:12px;">No model with two or more current runs.</div>'; return; }
+            const saved = (() => { try { return JSON.parse(localStorage.getItem('rt_state') || '{}'); } catch (e) { return {}; } })();
+            if (!selM.dataset.init) {
+                selM.innerHTML = models.map(m => `<option value="${m}">${m}</option>`).join('');
+                const pref = [saved.model, 'EC46', 'GEFS_35D', 'ECMWF_ENS'].find(m => m && models.includes(m)) || models[0];
+                selM.value = pref;
+                if (saved.runs) selR.value = saved.runs;
+                if (saved.cycle) selC.value = saved.cycle;
+                if (saved.norm) selN.value = saved.norm;
+                [selM, selR, selC, selN].forEach(s => s.onchange = () => {
+                    try { localStorage.setItem('rt_state', JSON.stringify({ model: selM.value, runs: selR.value, cycle: selC.value, norm: selN.value })); } catch (e) { }
+                    renderRunTrend(DASHBOARD_DATA.vsNormal);
+                });
+                selM.dataset.init = '1';
+            } else if (!models.includes(selM.value)) {
+                selM.value = models[0];
+            }
+            const model = selM.value, nRuns = parseInt(selR.value) || 5, yr10 = selN.value === '10';
+            let ids = Object.keys(byModel[model]).sort();
+            const latestId = ids[ids.length - 1];
+            if (selC.value === 'same') ids = ids.filter(id => id.slice(-2) === latestId.slice(-2));
+            ids = ids.slice(-nRuns);
+            const runs = ids.map(id => byModel[model][id]);
+            const latest = runs[runs.length - 1];
+            // Consecutive calendar days from Day 1 (today) to the latest run's
+            // end: column i is always lead day i+1, even for runs that store
+            // only part of the range (GEFS_35D holds days 16-35 only).
+            const lastD = Object.keys(latest).sort().pop();
+            const dates = [];
+            for (let d = today; lastD && d <= lastD && dates.length < 60; d = addDaysISO(d, 1)) dates.push(d);
+            if (!dates.length) { document.getElementById('rtMatrix').innerHTML = '<div style="color:#888;padding:12px;">Latest run has no forecast days left.</div>'; return; }
+            const nd = dates.length;
+            const anom = (run, d) => { const r = run[d]; if (!r) return null; const v = anomVal(r, yr10); return isFinite(v) ? v : null; };
+            const val = (run, d) => { const r = run[d]; if (!r) return null; const v = ddVal(r); return isFinite(v) ? v : null; };
+            const norm = d => { const r = latest[d] || runs.map(x => x[d]).find(Boolean); return r ? normVal(r, yr10) : null; };
+            const scale = IS_CDD ? 5 : 10;
+            const cellCol = v => {
+                if (v === null) return '';
+                const a = Math.min(Math.abs(v) / scale, 1), alpha = (0.08 + 0.82 * a).toFixed(2);
+                return v > 0 ? `rgba(46,170,90,${alpha})` : `rgba(214,62,62,${alpha})`;
+            };
+            const weeks = [];
+            for (let i = 0; i < nd; i += 7) weeks.push({ k: weeks.length + 1, from: i, to: Math.min(i + 6, nd - 1) });
+            const fmtD = d => { const x = new Date(d + 'T00:00:00Z'); return `${x.getUTCDate()} ${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][x.getUTCMonth()]}`; };
+            const col = i => i + 2;   // grid column of date index i (column 1 = labels)
+            const normLbl = yr10 ? `${TEN_YR} normal` : '30-yr normal';
+            // window = days a..b (1-based) restricted to dates all rows cover
+            const win = (a, b) => {
+                const ds = dates.slice(a - 1, b).filter(d => runs.every(r => val(r, d) !== null));
+                if (ds.length < Math.min(5, Math.min(b, nd) - a + 1) || (a > 1 && ds.length < 7)) return null;   // too few common days to compare
+                const tot = runs.map(r => ds.reduce((s, d) => s + val(r, d), 0));
+                const nrm = ds.reduce((s, d) => s + (norm(d) ?? 0), 0);
+                return { ds, tot, nrm, n: ds.length, want: Math.min(b, nd) - a + 1 };
+            };
+            const near = win(1, 15), ext = nd > 15 ? win(15, 42) : null;
+            let html = `<div style="--rt-cols:repeat(${nd}, minmax(14px, 1fr));">`;
+            html += `<div class="rt-row rt-head"><div class="rt-lab"></div>` + weeks.map(w => `<div class="rt-wk" style="grid-column:${col(w.from)} / ${col(w.to) + 1}">Week ${w.k}</div>`).join('') +
+                `<div class="rt-tot" style="grid-column:${nd + 2}">${near ? `D1-${near.n}` : ''}${ext ? ` / W3+` : ''}</div></div>`;
+            runs.forEach((run, ri) => {
+                const isLatest = ri === runs.length - 1;
+                let row = `<div class="rt-row${isLatest ? ' latest' : ''}"><div class="rt-lab">${fmtRunLabel(ids[ri])}${isLatest ? ' (latest)' : ''}</div>`;
+                dates.forEach((d, i) => {
+                    const v = anom(run, d);
+                    row += v === null ? `<div class="rt-day na" style="grid-column:${col(i)}" title="${d}: not in this run"></div>`
+                        : `<div class="rt-day" style="grid-column:${col(i)};background:${cellCol(v)}" title="${d}: ${formatNum(val(run, d), 1)} ${DD_LABEL}, ${formatNum(v, 1, true)} vs ${normLbl}"></div>`;
+                });
+                weeks.forEach(w => {
+                    const vs = dates.slice(w.from, w.to + 1).map(d => anom(run, d)).filter(v => v !== null);
+                    if (!vs.length) return;
+                    const full = vs.length === w.to - w.from + 1;
+                    row += `<div class="rt-wk" style="grid-column:${col(w.from)} / ${col(w.to) + 1}"><span class="${full ? '' : 'part'}">${formatNum(vs.reduce((s, v) => s + v, 0), 0, true)}${full ? '' : `<sup>${vs.length}d</sup>`}</span></div>`;
+                });
+                row += `<div class="rt-tot" style="grid-column:${nd + 2}">${near ? Math.round(near.tot[ri]) : '–'}${ext ? ' / ' + Math.round(ext.tot[ri]) : ''}</div></div>`;
+                html += row;
+            });
+            html += `<div class="rt-row rt-axis"><div class="rt-lab"></div>` + dates.map((d, i) => i % 4 === 0 ? `<div class="rt-wk" style="grid-column:${col(i)} / span 4">${fmtD(d)}</div>` : '').join('') + `</div></div>`;
+            document.getElementById('rtMatrix').innerHTML = html;
+            document.getElementById('rtScale').textContent = scale;
+            document.getElementById('rtLegend').innerHTML = `<span>-${scale} (less demand)</span><div class="bar" style="background:linear-gradient(90deg, rgba(214,62,62,0.9), rgba(214,62,62,0.08) 50%, rgba(46,170,90,0.08) 50%, rgba(46,170,90,0.9));"></div><span>+${scale} (more demand) ${DD_LABEL}/day vs ${normLbl}</span>`;
+            const ttl = document.getElementById('rt-title');
+            if (ttl) ttl.innerText = `Run-Trend Matrix: ${model} gas-weighted ${DD_LABEL}s (date-locked, vs ${normLbl})`;
+            const dl = (w, i) => i > 0 ? w.tot[i] - w.tot[i - 1] : null;
+            const head = [];
+            if (near) head.push(`D1-${near.n} latest <b>${near.tot[runs.length - 1].toFixed(1)}</b> (${formatNum(near.tot[runs.length - 1] - near.nrm, 1, true)} vs normal${runs.length > 1 ? `, ${formatNum(dl(near, runs.length - 1), 1, true)} vs prev run` : ''})`);
+            if (ext) head.push(`Extended ${fmtD(ext.ds[0])}-${fmtD(ext.ds[ext.ds.length - 1])} latest <b>${ext.tot[runs.length - 1].toFixed(1)}</b> (${formatNum(ext.tot[runs.length - 1] - ext.nrm, 1, true)} vs normal${runs.length > 1 ? `, ${formatNum(dl(ext, runs.length - 1), 1, true)} vs prev run` : ''})`);
+            document.getElementById('rtHeadline').innerHTML = head.map(h => `<span>${h}</span>`).join('');
+            const draw = (canvasId, prev, w, titleId, title) => {
+                if (prev) prev.destroy();
+                const tEl = document.getElementById(titleId);
+                if (!w) { if (tEl) tEl.innerText = ''; return null; }
+                if (tEl) tEl.innerText = `${title}: ${fmtD(w.ds[0])} to ${fmtD(w.ds[w.ds.length - 1])} (${w.n} days${w.n < w.want ? ` common to all ${runs.length} runs` : ''})`;
+                const vals = w.tot, lo = Math.min(...vals, w.nrm), hi = Math.max(...vals, w.nrm), pad = Math.max(2, (hi - lo) * 0.25);
+                const colors = vals.map((v, i) => i === vals.length - 1 ? (i > 0 && v > vals[i - 1] ? '#2eaa5a' : (i > 0 && v < vals[i - 1] ? '#d63e3e' : '#66fcf1')) : '#8796a8');
+                return new Chart(document.getElementById(canvasId), {
+                    type: 'bar',
+                    data: { labels: ids.map(fmtRunLabel), datasets: [
+                        { label: `Total ${DD_LABEL}`, data: vals, backgroundColor: colors, order: 2 },
+                        { type: 'line', label: normLbl, data: vals.map(() => w.nrm), borderColor: '#c9a227', borderDash: [6, 4], pointRadius: 0, borderWidth: 1.5, order: 1 }
+                    ] },
+                    plugins: [{ id: 'rtLbl', afterDatasetsDraw(ch) {
+                        const m = ch.getDatasetMeta(0), c = ch.ctx; c.save(); c.textAlign = 'center'; c.fillStyle = '#e0e0e0'; c.font = 'bold 10px sans-serif';
+                        m.data.forEach((b, i) => { c.fillText(vals[i].toFixed(1), b.x, b.y - 14); if (i > 0) { c.font = '9px sans-serif'; c.fillText(`(${formatNum(vals[i] - vals[i - 1], 1, true)})`, b.x, b.y - 3); c.font = 'bold 10px sans-serif'; } });
+                        c.restore();
+                    } }],
+                    options: { responsive: true, maintainAspectRatio: false, animation: false,
+                        plugins: { legend: { labels: { color: '#c5c6c7', boxWidth: 18, font: { size: 10 } } },
+                            tooltip: { callbacks: { label: c => c.datasetIndex === 0 ? `${formatNum(c.parsed.y, 1)} ${DD_LABEL} (${formatNum(c.parsed.y - w.nrm, 1, true)} vs normal)` : `${normLbl}: ${formatNum(w.nrm, 1)}` } } },
+                        scales: { x: { ticks: { color: '#c5c6c7', font: { size: 10 } }, grid: { color: '#2a3642' } },
+                                  y: { min: Math.floor(lo - pad), max: Math.ceil(hi + pad), ticks: { color: '#c5c6c7', font: { size: 10 } }, grid: { color: '#2a3642' }, title: { display: true, text: `Total GW ${DD_LABEL}`, color: '#c5c6c7' } } } }
+                });
+            };
+            rtNearChart = draw('rtNearChart', rtNearChart, near, 'rtNearTitle', 'Near term, days 1-15');
+            rtExtChart = draw('rtExtChart', rtExtChart, ext, 'rtExtTitle', 'Extended, weeks 3-6');
+            document.getElementById('rtExtWrap').style.display = ext ? '' : 'none';
+        }
+        function addDaysISO(iso, n) { const d = new Date(iso + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().substring(0, 10); }
 
         function renderHorizonPanels(vsNormal, runDelta, shiftMeta) {
             let models = [...new Set(vsNormal.map(r => r.model).filter(m => m))].sort();
@@ -3633,6 +3821,14 @@
             "Model Diagnostics": {
                 title: "Model Diagnostics (Run-to-Run Analysis)",
                 body: "A comparison chart plotting the 6 most recent forecast runs of a selected weather model alongside historical normals. Helps track model stability, trend consensus, and consecutive run-to-run shifting."
+            },
+            "Run Trend Matrix": {
+                title: "Run-Trend Matrix (date-locked)",
+                body: "The selected model's last few runs stacked on the same calendar dates, so you can see whether a cold or warm signal is building, fading or moving in time from run to run. Each cell is the daily gas-weighted anomaly against the chosen normal; each block's number is that run's weekly total anomaly. The bar charts total Days 1-15 and Weeks 3-6 (Days 15-42) on the dates every run covers, with the change from the run before. Best with the long-range models: EC46 (46 days, daily 00z) and GEFS 35-day. Uses the same vs_normal data as the rest of the page; it adds no new calculation."
+            },
+            "ECMWF Weekly Outlook": {
+                title: "ECMWF weekly temperature outlook (official charts)",
+                body: "ECMWF's own weekly probability maps for weeks 1-6, fetched live from charts.ecmwf.int each time the page opens. Toggle between AIFS-SUBS (ECMWF's experimental AI sub-seasonal model; no open data yet, so the charts are the only way to see it) and the IFS extended-range ensemble (the physics model our EC46 row comes from). <strong>Colder third</strong> = chance the week is in the coldest third of weeks for the date: above about 50% over the East and Midwest is a meaningful cold (bullish HDD) signal; 33% means no signal. When both models agree, the signal is sturdier. Images are ECMWF's, shown unmodified under CC BY 4.0."
             },
             "Consensus Shift": {
                 title: "Consensus Shift Table",

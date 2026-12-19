@@ -59,7 +59,7 @@ FETCH_SCRIPTS = [
     "fetch_aifs_ens.py",
     "fetch_ukmo_ens.py",
     "fetch_ec46.py",
-    "fetch_aigfs_grib.py", "fetch_hgefs_grib.py",
+    "fetch_aigfs_grib.py", "fetch_hgefs_grib.py", "fetch_aigefs_grib.py",
     # NAM retired by NOAA (NOMADS: "Request for Old Model"; AWS archive ends
     # 2026-11-02); its successor is RRFS. fetch_nam.py is kept for reference.
     "fetch_hrrr.py", "fetch_rrfs.py", "fetch_icon.py",

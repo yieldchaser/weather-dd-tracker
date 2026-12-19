@@ -35,6 +35,7 @@ JSON_FEEDS = [
     ("outputs/wind/drought.json", "timestamp", 30),
     ("outputs/wind/combined_drought.json", "timestamp", 30),
     ("outputs/europe/europe_weather.json", "generated_utc", 12),
+    ("outputs/europe/wind_stress.json", "generated_utc", 12),
     ("outputs/regimes/current_regime.json", "timestamp", 36),
     ("outputs/freeze/alerts.json", "timestamp", 30),
     ("outputs/composite_signal.json", "timestamp", 36),

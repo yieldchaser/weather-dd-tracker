@@ -23,6 +23,7 @@ def load_all():
         "data/hgefs/*_tdd.csv",
         "data/aigfs_grib/*_tdd.csv",
         "data/hgefs_grib/*_tdd.csv",
+        "data/aigefs_grib/*_tdd.csv",
         "data/nbm/*_tdd.csv",
         "data/hrrr/*_tdd.csv",
         "data/nam/*_tdd.csv",
@@ -195,6 +196,11 @@ def drop_superseded_calc_versions(df):
     if not upgraded:
         return df
     stale = df["model"].isin(upgraded) & cv.isna()
+    if "ens_members" in df.columns:
+        # Rows stamped ens_members come from the Open-Meteo member-average
+        # fetchers, which were always city-weighted (never calc v1). AIGEFS
+        # has both: Open-Meteo history to 2026-12-16 and NOMADS v2 runs after.
+        stale &= pd.to_numeric(df["ens_members"], errors="coerce").isna()
     if stale.any():
         dropped = df.loc[stale].groupby("model")["run_id"].nunique().to_dict()
         print(f"  [CALC] Archiving v1 (grid-weighted) runs superseded by city-weighted v2: {dropped}")

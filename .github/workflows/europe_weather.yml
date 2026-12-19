@@ -42,6 +42,12 @@ jobs:
       - name: Build Europe HDD outlook
         run: timeout 1800 python -u scripts/europe/europe_weather.py
 
+      # Reads the HDD payload written above; a failure keeps the previous
+      # wind_stress.json and must not block the HDD commit.
+      - name: Build Europe wind drought / Dunkelflaute stress
+        continue-on-error: true
+        run: timeout 900 python -u scripts/europe/europe_wind_stress.py
+
       - name: Commit and push changes
         run: |
           git config user.name "github-actions"

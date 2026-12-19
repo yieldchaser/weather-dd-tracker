@@ -114,10 +114,10 @@ def _crop(da):
 
 
 def ecmwf_grid(model, om_name, types, members):
-    from ecmwf.opendata import Client
-    c = Client(source="ecmwf")
+    import ecmwf_od
+    c = None   # ecmwf_od picks the source per call (portal, then Google/AWS mirrors)
     try:
-        latest = c.latest(model=om_name, stream="enfo", type=types[0], param="2t", step=24)
+        latest = ecmwf_od.latest(model=om_name, stream="enfo", type=types[0], param="2t", step=24)
     except Exception as e:  # noqa: BLE001
         print(f"  [WARN] {model}: no run listed ({str(e)[:100]})")
         return
@@ -146,7 +146,8 @@ def _ecmwf_step(c, model, om_name, types, members, latest, rid, s, td):
         ok = False
         for attempt in range(3):
             try:
-                c.retrieve(**kw)
+                import ecmwf_od
+                ecmwf_od.retrieve(**kw)
                 ok = True
                 break
             except Exception as e:  # noqa: BLE001
@@ -277,7 +278,7 @@ def main():
         except Exception as e:  # noqa: BLE001
             print(f"  [WARN] {model}: {e}")
     for model, om_name, types, members in (("AIFS_ENS", "aifs-ens", ["em"], False),
-                                           ("ECMWF_ENS", "ifs", ["cf", "pf"], True)):
+                                           ("ECMWF_ENS", "ifs", ["pf"], True)):
         try:
             ecmwf_grid(model, om_name, types, members)
         except Exception as e:  # noqa: BLE001

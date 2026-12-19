@@ -11,7 +11,8 @@ COMPATIBILITY: Updated for ECMWF AIFS Single v2 (May 12, 2026 upgrade).
 
 import os
 import datetime
-from ecmwf.opendata import Client
+from ecmwf.opendata import Client  # noqa: F401 (import check: fail fast if missing)
+import ecmwf_od
 
 BASE_DIR = "data/ecmwf_aifs"
 CYCLES   = ["18", "12", "06", "00"]          # newest -> oldest
@@ -51,16 +52,21 @@ def _aifs_index_url(date, cycle, step):
     import requests as _req
     # date=20260306, cycle=06, step=360 ->
     # https://data.ecmwf.int/forecasts/20260306/06z/aifs-single/0p25/oper/20260306060000-360h-oper-fc.index
+    from ecmwf.opendata.urls import URLS
     dt_str = f"{date}{cycle.zfill(2)}0000"
-    url = (
-        f"https://data.ecmwf.int/forecasts/{date}/{cycle.zfill(2)}z/"
-        f"aifs-single/0p25/oper/{dt_str}-{step}h-oper-fc.index"
-    )
-    try:
-        r = _req.head(url, timeout=10)
-        return r.status_code == 200
-    except Exception:
-        return False
+    path = f"/{date}/{cycle.zfill(2)}z/aifs-single/0p25/oper/{dt_str}-{step}h-oper-fc.index"
+    # Portal first; Google/AWS mirrors only when the portal refuses or is
+    # unreachable (a 404 means not published, and mirrors trail the portal).
+    for src in ecmwf_od.SOURCES:
+        try:
+            r = _req.head(URLS[src] + path, timeout=10)
+        except Exception:
+            continue
+        if r.status_code == 200:
+            return True
+        if r.status_code not in (401, 403, 429, 500, 502, 503, 504):
+            return False
+    return False
 
 
 def find_available_runs(lookback_days=2):
@@ -88,7 +94,6 @@ def find_available_runs(lookback_days=2):
 
 
 def fetch_run(date, cycle):
-    client = Client(source="ecmwf")
     run_id  = f"{date}_{cycle}"
     out_dir = os.path.join(BASE_DIR, run_id)
     target  = os.path.join(out_dir, "aifs_t2m.grib2")
@@ -112,7 +117,7 @@ def fetch_run(date, cycle):
     print(f"Fetching ECMWF AIFS: {run_id} (CONUS area only)")
 
     try:
-        client.retrieve(
+        ecmwf_od.retrieve(
             model="aifs-single", stream="oper", type="fc", resol="0p25",
             date=date, time=cycle,
             step=[str(x) for x in EXPECTED_STEPS],
