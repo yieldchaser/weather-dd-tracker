@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Europe Weather Desk</title>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌍</text></svg>">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.js"></script>
     <style>
         :root {
@@ -213,7 +213,7 @@
             <h2 class="section-title has-tooltip" data-tooltip-key="ECMWF weekly">ECMWF weekly temperature outlook, weeks 1-6: AIFS-SUBS vs IFS (official charts)</h2>
             <div class="panel">
                 <div id="ecmwfExtEU"></div>
-                <div class="panel-note">Official ECMWF charts loaded live from charts.ecmwf.int, not computed here. AIFS-SUBS = ECMWF's experimental machine-learning sub-seasonal ensemble (no open data yet); IFS extended ENS = the physics extended-range ensemble. Shading = probability (%) that the week's mean 2 m temperature falls in the chosen part of the model's own climate; 33% = no signal for terciles. Weeks run Monday to Monday.</div>
+                <div class="panel-note">Official ECMWF charts loaded live from charts.ecmwf.int, not computed here. AIFS-SUBS = ECMWF's experimental machine-learning sub-seasonal ensemble (no open data yet); IFS extended ENS = the physics extended-range ensemble. Default view = weekly mean temperature anomaly (°C): red = warmer than normal, blue = colder, the usual weather-map colours. The other views show probability (%) that the week's mean 2 m temperature falls in the chosen part of the model's own climate (there red = high probability, not warm); 33% = no signal for terciles. Play steps through the weeks. Weeks run Monday to Monday.</div>
             </div>
 
             <h2 class="section-title has-tooltip" data-tooltip-key="Season cumulative">Season cumulative HDD (Sep-Apr)</h2>
@@ -807,7 +807,7 @@
             "Run-to-run change": { title: "Run-to-run change by window", body: "Every model's change on identical calendar windows, so rows compare like for like. Superscripts show days covered when a run is shorter than the window. The last column is the latest run's days 1-15 total against the 30-year normal." },
             "Country anomaly": { title: "Country temperature anomaly", body: "Ensemble-mean 2 m temperature minus the 1991-2020 ERA5 normal for each country's load centres, by day and window. Blue = colder than normal. WT = the country's share of the heating-gas weight; a 0.4% country shows as &lt;1%." },
             "Wind stress": { title: "Wind drought &amp; Dunkelflaute stress", body: "When NW Europe's wind fleet goes quiet in cold weather, gas plants fill the gap, so gas-for-power burn and TTF/NBP risk rise together. Top chart: a capacity-weighted wind capacity-factor proxy from every ECMWF IFS ENS member, against the ERA5 2015-2024 normal for the day (about 48% in mid-winter). Bottom chart: 0-100 stress = 60% x the share of normal wind missing + 40% x cold (0.5 = normal heating demand, 1 = one standard deviation colder or more). A Dunkelflaute day (◆) needs both: fleet CF under 25% and heating demand at or above the 30-year normal. Proxy only: no solar, interconnector, nuclear or outage information." },
-            "ECMWF weekly": { title: "ECMWF weekly temperature outlook", body: "ECMWF's own weekly probability maps for weeks 1-6, fetched live from charts.ecmwf.int. Toggle AIFS-SUBS (experimental AI sub-seasonal model, otherwise not publicly available) against the IFS extended-range ensemble. <strong>Colder third</strong> above about 50% across NW and Central Europe is a meaningful cold (TTF-supportive) signal; 33% = no signal. Images are ECMWF's, unmodified, CC BY 4.0." },
+            "ECMWF weekly": { title: "ECMWF weekly temperature outlook", body: "ECMWF's own weekly maps for weeks 1-6, fetched live from charts.ecmwf.int. Toggle AIFS-SUBS (experimental AI sub-seasonal model, otherwise not publicly available) against the IFS extended-range ensemble. <strong>Warm / cold vs normal</strong> (default) = weekly mean anomaly: red = warmer, blue = colder. <strong>Colder third</strong> above about 50% across NW and Central Europe is a meaningful cold (TTF-supportive) signal; 33% = no signal. Images are ECMWF's, unmodified, CC BY 4.0." },
             "Season cumulative": { title: "Season cumulative HDD", body: "HDD accumulated since 1 September for each season, with the current season observed (solid) and the selected model's forecast (dashed). Rank counts from whichever end is nearer, so a mild season reads as '#2 warmest' rather than '#18 coldest'." }
         };
         (function () {

@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Weather Desk Dashboard</title>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔥</text></svg>">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.js"></script>
     <style>
@@ -717,6 +717,7 @@
         .ekg-card .s { font-size:0.75rem; color:#8a99a8; margin-top:2px; }
         .ekg-card.hot .v { color:#ef5350; } .ekg-card.cold .v { color:#42a5f5; }
 </style>
+    <script src="js/icons.js"></script>
 </head>
 
 <body>
@@ -761,8 +762,8 @@
         <div id="app">
             <!-- ALERTS -->
             <div class="alerts-container">
-                <div id="alert-fast-rev" class="alert-box has-tooltip">⚡ FAST REVISIONS: <span id="rev-text"></span></div>
-                <div id="alert-conv" class="alert-box conv has-tooltip">🎯 CONVERGENCE ALERT: <span id="conv-text"></span></div>
+                <div id="alert-fast-rev" class="alert-box has-tooltip"><svg class="ico" viewBox="0 0 24 24" width="1.05em" height="1.05em" aria-hidden="true" style="vertical-align:-0.17em"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="currentColor"/></svg> FAST REVISIONS: <span id="rev-text"></span></div>
+                <div id="alert-conv" class="alert-box conv has-tooltip"><svg class="ico" viewBox="0 0 24 24" width="1.05em" height="1.05em" aria-hidden="true" style="vertical-align:-0.17em" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg> CONVERGENCE ALERT: <span id="conv-text"></span></div>
             </div>
 
             <!-- TELECONNECTION PANEL -->
@@ -1095,7 +1096,7 @@
         <!-- OFFICIAL ECMWF SUB-SEASONAL WEEKLY CHARTS (live from ECMWF OpenCharts) -->
         <h2 class="section-title has-tooltip" data-tooltip-key="ECMWF Weekly Outlook">ECMWF Weekly Temperature Outlook, Weeks 1-6: AIFS-SUBS vs IFS (official charts)</h2>
         <div class="chart-section" id="ecmwfExtUS"></div>
-        <div class="panel-note" style="font-size:0.75rem;color:#888;margin-top:6px;">Official ECMWF charts loaded live from charts.ecmwf.int, not computed here. AIFS-SUBS is ECMWF's experimental machine-learning sub-seasonal ensemble (101 members, 46 days, daily 00z); its data is not yet open, so these charts are the only public view of it. IFS extended ENS is the physics model behind our EC46 numbers. Shading = probability (%) that the week's mean 2 m temperature falls in the chosen part of the model's own climate distribution; 33% = no signal for terciles, 10% for deciles. Weeks run Monday to Monday.</div>
+        <div class="panel-note" style="font-size:0.75rem;color:#888;margin-top:6px;">Official ECMWF charts loaded live from charts.ecmwf.int, not computed here. AIFS-SUBS is ECMWF's experimental machine-learning sub-seasonal ensemble (101 members, 46 days, daily 00z); its data is not yet open, so these charts are the only public view of it. IFS extended ENS is the physics model behind our EC46 numbers. Default view = weekly mean temperature anomaly (°C): red = warmer than normal, blue = colder, the usual weather-map colours. The other views show probability (%) that the week's mean 2 m temperature falls in the chosen part of the model's own climate distribution (there red = high probability, not warm); 33% = no signal for terciles, 10% for deciles. Play steps through the weeks. Weeks run Monday to Monday.</div>
         <script src="js/ecmwf_extended.js"></script>
         <script>mountEcmwfExtended(document.getElementById('ecmwfExtUS'), { projection: 'opencharts_north_america' });</script>
         <br>
@@ -1679,7 +1680,7 @@
                 const metaKey = (shiftMeta && shiftMeta.models) ? (shiftMeta.models[m] ? m : shiftMeta.models[`${m} OP CHG`] ? `${m} OP CHG` : shiftMeta.models[`${m} CHG`] ? `${m} CHG` : Object.keys(shiftMeta.models).find(k => k.startsWith(m))) : null;
                 const mMeta = metaKey ? shiftMeta.models[metaKey] : null;
                 let gapFlag = (mMeta && mMeta.gap) ? ' <small style="color:#ff9800">*</small>' : '';
-                let gwWarning = (mMeta && mMeta.has_gw === false) ? ' <small title="Gas-weighting failed - using simple average" style="color:#f44336; cursor:help">⚠️</small>' : '';
+                let gwWarning = (mMeta && mMeta.has_gw === false) ? ' <small title="Gas-weighting failed - using simple average" style="color:#f44336; cursor:help">${ICO.warn}</small>' : '';
 
                 if (runDelta && runDelta.length > 0) {
                     let mDelta = runDelta.filter(r => r.model === m);
@@ -2923,7 +2924,7 @@
                 if (note) {
                     const stale = modelLatestRun && run && String(run).slice(0, 11) < String(modelLatestRun).slice(0, 11);
                     note.innerHTML = stale
-                        ? `<span style="color:#ff9800;">⚠ Map built from ${fmtRunLabel(run)}; model's latest run is ${fmtRunLabel(modelLatestRun)}, map refreshes on the next pipeline pass.</span>`
+                        ? `<span style="color:#ff9800;">${ICO.warn} Map built from ${fmtRunLabel(run)}; model's latest run is ${fmtRunLabel(modelLatestRun)}, map refreshes on the next pipeline pass.</span>`
                         : `Map run: ${fmtRunLabel(run)}. Blue = colder / cooler, red = warmer. Frames step one forecast day at a time.`;
                 }
             };
@@ -3680,7 +3681,7 @@
                     const aligned = signalData.agreement_pct === 100;
                     const divergent = signalData.agreement_pct === 0;
                     const badgeColor = aligned ? '#4caf50' : (divergent ? '#ff9800' : '#888');
-                    const badgeText = aligned ? 'ALIGNED ✓' : (divergent ? 'DIVERGENT ⚠' : '');
+                    const badgeText = aligned ? 'ALIGNED ✓' : (divergent ? 'DIVERGENT' : '');
                     let line = `<strong>TACTICAL (0-15d):</strong> <span style="color:${tac.score > 0 ? '#4caf50' : tac.score < 0 ? '#ef5350' : '#c5c6c7'}; font-weight:bold;">${tac.bias} (${tac.score >= 0 ? '+' : ''}${Number(tac.score).toFixed(2)})</span>`;
                     if (badgeText) line += ` &nbsp;<span style="color:${badgeColor}; font-weight:bold;">${badgeText}</span>`;
                     if (signalData.divergence_note && divergent) line += `<br><span style="color:#ffb74d;">${signalData.divergence_note}</span>`;
@@ -3828,7 +3829,7 @@
             },
             "ECMWF Weekly Outlook": {
                 title: "ECMWF weekly temperature outlook (official charts)",
-                body: "ECMWF's own weekly probability maps for weeks 1-6, fetched live from charts.ecmwf.int each time the page opens. Toggle between AIFS-SUBS (ECMWF's experimental AI sub-seasonal model; no open data yet, so the charts are the only way to see it) and the IFS extended-range ensemble (the physics model our EC46 row comes from). <strong>Colder third</strong> = chance the week is in the coldest third of weeks for the date: above about 50% over the East and Midwest is a meaningful cold (bullish HDD) signal; 33% means no signal. When both models agree, the signal is sturdier. Images are ECMWF's, shown unmodified under CC BY 4.0."
+                body: "ECMWF's own weekly maps for weeks 1-6, fetched live from charts.ecmwf.int each time the page opens. Toggle between AIFS-SUBS (ECMWF's experimental AI sub-seasonal model; no open data yet, so the charts are the only way to see it) and the IFS extended-range ensemble (the physics model our EC46 row comes from). <strong>Warm / cold vs normal</strong> (default) is the weekly mean anomaly: red = warmer, blue = colder; blue over the East and Midwest = more heating demand. <strong>Colder third</strong> = chance the week is in the coldest third of weeks for the date: above about 50% over the East and Midwest is a meaningful cold (bullish HDD) signal; 33% means no signal. When both models agree, the signal is sturdier. Images are ECMWF's, shown unmodified under CC BY 4.0."
             },
             "Consensus Shift": {
                 title: "Consensus Shift Table",
