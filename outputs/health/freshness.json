@@ -1,8 +1,10 @@
 {
  "script": "feed freshness",
- "status": "ok",
- "error": "",
- "stale": [],
+ "status": "failed",
+ "error": "EPO source last updated 2026-03-17 (excluded from signals)",
+ "stale": [
+  "EPO source last updated 2026-03-17 (excluded from signals)"
+ ],
  "fresh_count": 33,
- "timestamp": "2026-12-19T11:16:19.736064+00:00"
+ "timestamp": "2026-12-19T11:46:04.407052+00:00"
 }
