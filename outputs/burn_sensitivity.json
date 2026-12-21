@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-20T23:49:06.435257+00:00",
+  "generated_at_utc": "2026-12-21T00:30:32.563603+00:00",
   "fit_window_days": 180,
   "fit": {
     "a": 0.013250642443142942,
@@ -936,22 +936,16 @@
   },
   "forecast_series": [
     {
-      "date": "2026-12-21",
-      "temp": 40.96,
-      "burn_implied": 20.345,
-      "burn_normal_delta": -2.025
-    },
-    {
       "date": "2026-12-22",
-      "temp": 41.88,
-      "burn_implied": 20.164,
-      "burn_normal_delta": -1.923
+      "temp": 41.87,
+      "burn_implied": 20.166,
+      "burn_normal_delta": -1.921
     },
     {
       "date": "2026-12-23",
-      "temp": 45.25,
-      "burn_implied": 19.695,
-      "burn_normal_delta": -2.303
+      "temp": 45.23,
+      "burn_implied": 19.697,
+      "burn_normal_delta": -2.301
     },
     {
       "date": "2026-12-24",
@@ -961,9 +955,9 @@
     },
     {
       "date": "2026-12-25",
-      "temp": 35.4,
-      "burn_implied": 21.912,
-      "burn_normal_delta": -1.265
+      "temp": 35.39,
+      "burn_implied": 21.916,
+      "burn_normal_delta": -1.262
     },
     {
       "date": "2026-12-26",
@@ -1024,23 +1018,29 @@
       "temp": 38.09,
       "burn_implied": 21.052,
       "burn_normal_delta": -2.002
+    },
+    {
+      "date": "2027-01-05",
+      "temp": 39.95,
+      "burn_implied": 20.569,
+      "burn_normal_delta": -3.032
     }
   ],
   "ercot_fit": {
     "slope_gw_per_f": 1.175,
     "heating_gw_per_f": 0.282,
-    "heating_days": 33,
+    "heating_days": 34,
     "balance_temp_f": 67.5,
     "model": "two-arm degree-day",
     "intercept_gw": 48.24,
-    "r2": 0.9699,
-    "n": 146,
+    "r2": 0.9701,
+    "n": 147,
     "first_date": "2026-07-26",
-    "last_date": "2026-12-18",
-    "current_temp": 51.114,
-    "current_load_gw": 55.0,
-    "implied_load_gw": 52.9,
-    "residual_gw": 2.1,
+    "last_date": "2026-12-19",
+    "current_temp": 51.27,
+    "current_load_gw": 53.0,
+    "implied_load_gw": 52.8,
+    "residual_gw": 0.2,
     "points": [
       {
         "date": "2026-07-26",
@@ -1771,36 +1771,41 @@
         "date": "2026-12-18",
         "t": 51.114,
         "load_gw": 55.0
+      },
+      {
+        "date": "2026-12-19",
+        "t": 51.27,
+        "load_gw": 53.0
       }
     ],
     "fit_line": [
       {
         "t": 45.8,
-        "load_gw": 54.35
+        "load_gw": 54.37
       },
       {
         "t": 47.0,
-        "load_gw": 54.02
+        "load_gw": 54.03
       },
       {
         "t": 48.2,
-        "load_gw": 53.68
+        "load_gw": 53.69
       },
       {
         "t": 49.4,
-        "load_gw": 53.35
+        "load_gw": 53.36
       },
       {
         "t": 50.6,
-        "load_gw": 53.01
+        "load_gw": 53.02
       },
       {
         "t": 51.7,
-        "load_gw": 52.68
+        "load_gw": 52.69
       },
       {
         "t": 52.9,
-        "load_gw": 52.34
+        "load_gw": 52.35
       },
       {
         "t": 54.1,
@@ -1808,7 +1813,7 @@
       },
       {
         "t": 55.3,
-        "load_gw": 51.67
+        "load_gw": 51.68
       },
       {
         "t": 56.5,
@@ -1816,7 +1821,7 @@
       },
       {
         "t": 57.7,
-        "load_gw": 51.0
+        "load_gw": 51.01
       },
       {
         "t": 58.9,
@@ -1836,7 +1841,7 @@
       },
       {
         "t": 63.7,
-        "load_gw": 49.32
+        "load_gw": 49.33
       },
       {
         "t": 64.8,
