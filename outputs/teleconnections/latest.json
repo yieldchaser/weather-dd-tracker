@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-21T05:21:53.609775Z",
+  "timestamp": "2026-12-21T11:22:10.003300Z",
   "ao": 1.372,
   "nao": 1.539,
   "pna": 0.54,
@@ -333,20 +333,16 @@
   },
   "enso": {
     "nino34_weekly": 3.6,
-    "weekly_as_of": "2026-12-09",
+    "weekly_as_of": "2026-12-16",
     "oni": 2.73,
     "oni_season": "SON 2026",
     "state": "El Ni\u00f1o",
     "strength": "very strong",
     "weekly_state": "very strong El Ni\u00f1o",
-    "change_4w": 0.4,
+    "change_4w": 0.3,
     "stale": false,
     "source": "NOAA CPC (OISST, 1991-2020 base)",
     "trail": [
-      {
-        "date": "2026-06-17",
-        "nino34": 1.7
-      },
       {
         "date": "2026-06-24",
         "nino34": 1.8
@@ -445,6 +441,10 @@
       },
       {
         "date": "2026-12-09",
+        "nino34": 3.6
+      },
+      {
+        "date": "2026-12-16",
         "nino34": 3.6
       }
     ]
