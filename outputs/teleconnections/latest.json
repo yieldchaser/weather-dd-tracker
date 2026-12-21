@@ -1,15 +1,15 @@
 {
-  "timestamp": "2026-12-21T17:24:14.403846Z",
+  "timestamp": "2026-12-21T23:25:17.998842Z",
   "ao": 0.847,
   "nao": 0.855,
   "pna": 0.501,
-  "epo": 1.936,
-  "composite_score": 21,
+  "epo": 2.38,
+  "composite_score": 16,
   "as_of": {
     "AO": "2026-12-19",
     "NAO": "2026-12-19",
     "PNA": "2026-12-19",
-    "EPO": "2026-12-17"
+    "EPO": "2026-12-18"
   },
   "stale_indices": [],
   "sources": {
@@ -21,24 +21,24 @@
   "analogs": [
     {
       "year": 2006,
-      "distance": 1.82,
+      "distance": 1.96,
       "window": "Dec 22\u2013Feb 19",
       "next30_hdd_anomaly": -6.8,
       "next31_60_hdd_anomaly": 7.7
     },
     {
-      "year": 1991,
-      "distance": 1.96,
-      "window": "Dec 22\u2013Feb 19",
-      "next30_hdd_anomaly": -1.4,
-      "next31_60_hdd_anomaly": -2.2
-    },
-    {
       "year": 2018,
-      "distance": 1.97,
+      "distance": 2.26,
       "window": "Dec 22\u2013Feb 19",
       "next30_hdd_anomaly": -2.9,
       "next31_60_hdd_anomaly": 1.2
+    },
+    {
+      "year": 1991,
+      "distance": 2.3,
+      "window": "Dec 22\u2013Feb 19",
+      "next30_hdd_anomaly": -1.4,
+      "next31_60_hdd_anomaly": -2.2
     }
   ],
   "mjo": {
@@ -453,7 +453,7 @@
     "ao": 0.083,
     "nao": 0.705,
     "pna": -0.393,
-    "epo": 1.605
+    "epo": 2.099
   },
   "status": "success"
 }
