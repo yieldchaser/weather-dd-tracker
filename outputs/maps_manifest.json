@@ -915,13 +915,34 @@
     ],
     "GOOGLE_WN3": [
         {
-            "latest": "20261224_06",
-            "file": "GOOGLE_WN3_anom_20261224_06.gif",
+            "latest": "20261224_12",
+            "file": "GOOGLE_WN3_anom_20261224_12.gif",
             "kind": "anom"
         },
         {
-            "latest": "20261224_00",
-            "file": "GOOGLE_WN3_anom_20261224_00.gif",
+            "latest": "20261224_12",
+            "file": "GOOGLE_WN3_shift_20261224_12_vs_20261224_00.gif",
+            "kind": "shift",
+            "previous": "20261224_00",
+            "hours": 12
+        },
+        {
+            "latest": "20261224_12",
+            "file": "GOOGLE_WN3_shift_20261224_12_vs_20261223_12.gif",
+            "kind": "shift",
+            "previous": "20261223_12",
+            "hours": 24
+        },
+        {
+            "latest": "20261224_12",
+            "file": "GOOGLE_WN3_shift_20261224_12_vs_20261223_00.gif",
+            "kind": "shift",
+            "previous": "20261223_00",
+            "hours": 36
+        },
+        {
+            "latest": "20261224_06",
+            "file": "GOOGLE_WN3_anom_20261224_06.gif",
             "kind": "anom"
         },
         {
@@ -972,27 +993,6 @@
             "kind": "shift",
             "previous": "20261222_00",
             "hours": 24
-        },
-        {
-            "latest": "20261223_00",
-            "file": "GOOGLE_WN3_shift_20261223_00_vs_20261221_12.gif",
-            "kind": "shift",
-            "previous": "20261221_12",
-            "hours": 36
-        },
-        {
-            "latest": "20261223_00",
-            "file": "GOOGLE_WN3_shift_20261223_00_vs_20261221_00.gif",
-            "kind": "shift",
-            "previous": "20261221_00",
-            "hours": 48
-        },
-        {
-            "latest": "20261222_00",
-            "file": "GOOGLE_WN3_shift_20261222_00_vs_20261221_12.gif",
-            "kind": "shift",
-            "previous": "20261221_12",
-            "hours": 12
         }
     ],
     "HGEFS": [
