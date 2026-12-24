@@ -1079,6 +1079,32 @@
     ],
     "HRRR": [
         {
+            "latest": "20261223_23",
+            "file": "HRRR_anom_20261223_23.gif",
+            "kind": "anom"
+        },
+        {
+            "latest": "20261223_23",
+            "file": "HRRR_shift_20261223_23_vs_20261223_22.gif",
+            "kind": "shift",
+            "previous": "20261223_22",
+            "hours": 1
+        },
+        {
+            "latest": "20261223_23",
+            "file": "HRRR_shift_20261223_23_vs_20261223_21.gif",
+            "kind": "shift",
+            "previous": "20261223_21",
+            "hours": 2
+        },
+        {
+            "latest": "20261223_23",
+            "file": "HRRR_shift_20261223_23_vs_20261223_20.gif",
+            "kind": "shift",
+            "previous": "20261223_20",
+            "hours": 3
+        },
+        {
             "latest": "20261223_22",
             "file": "HRRR_anom_20261223_22.gif",
             "kind": "anom"
@@ -1103,11 +1129,6 @@
             "kind": "shift",
             "previous": "20261223_19",
             "hours": 3
-        },
-        {
-            "latest": "20261223_21",
-            "file": "HRRR_anom_20261223_21.gif",
-            "kind": "anom"
         },
         {
             "latest": "20261223_21",
@@ -1136,30 +1157,14 @@
             "kind": "shift",
             "previous": "20261223_19",
             "hours": 1
-        },
-        {
-            "latest": "20261223_20",
-            "file": "HRRR_shift_20261223_20_vs_20261223_18.gif",
-            "kind": "shift",
-            "previous": "20261223_18",
-            "hours": 2
-        },
-        {
-            "latest": "20261223_20",
-            "file": "HRRR_shift_20261223_20_vs_20261223_17.gif",
-            "kind": "shift",
-            "previous": "20261223_17",
-            "hours": 3
-        },
-        {
-            "latest": "20261223_19",
-            "file": "HRRR_shift_20261223_19_vs_20261223_18.gif",
-            "kind": "shift",
-            "previous": "20261223_18",
-            "hours": 1
         }
     ],
     "ICON": [
+        {
+            "latest": "20261223_18",
+            "file": "ICON_anom_20261223_18.gif",
+            "kind": "anom"
+        },
         {
             "latest": "20261223_12",
             "file": "ICON_anom_20261223_12.gif",
@@ -1185,11 +1190,6 @@
             "kind": "shift",
             "previous": "20261222_00",
             "hours": 36
-        },
-        {
-            "latest": "20261223_06",
-            "file": "ICON_anom_20261223_06.gif",
-            "kind": "anom"
         },
         {
             "latest": "20261223_00",
