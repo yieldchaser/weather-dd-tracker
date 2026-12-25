@@ -1,14 +1,14 @@
 {
-  "timestamp": "2026-12-25T12:05:30.822385Z",
-  "ao": -0.208,
-  "nao": 0.688,
-  "pna": 0.964,
+  "timestamp": "2026-12-25T17:22:06.283070Z",
+  "ao": 0.149,
+  "nao": 0.884,
+  "pna": 1.359,
   "epo": 0.572,
-  "composite_score": 53,
+  "composite_score": 52,
   "as_of": {
-    "AO": "2026-12-22",
-    "NAO": "2026-12-22",
-    "PNA": "2026-12-22",
+    "AO": "2026-12-23",
+    "NAO": "2026-12-23",
+    "PNA": "2026-12-23",
     "EPO": "2026-12-21"
   },
   "stale_indices": [],
@@ -20,22 +20,22 @@
   },
   "analogs": [
     {
-      "year": 2018,
-      "distance": 1.36,
-      "window": "Dec 26\u2013Feb 23",
-      "next30_hdd_anomaly": -2.2,
-      "next31_60_hdd_anomaly": 0.7
-    },
-    {
       "year": 1994,
-      "distance": 1.5,
+      "distance": 1.49,
       "window": "Dec 26\u2013Feb 23",
       "next30_hdd_anomaly": -3.7,
       "next31_60_hdd_anomaly": 2.7
     },
     {
+      "year": 2018,
+      "distance": 1.59,
+      "window": "Dec 26\u2013Feb 23",
+      "next30_hdd_anomaly": -2.2,
+      "next31_60_hdd_anomaly": 0.7
+    },
+    {
       "year": 2003,
-      "distance": 1.64,
+      "distance": 1.9,
       "window": "Dec 26\u2013Feb 23",
       "next30_hdd_anomaly": 2.0,
       "next31_60_hdd_anomaly": 4.5
@@ -43,19 +43,12 @@
   ],
   "mjo": {
     "phase": 4,
-    "amplitude": 1.056,
-    "active": true,
-    "as_of": "2026-12-20",
+    "amplitude": 0.899,
+    "active": false,
+    "as_of": "2026-12-21",
     "stale": false,
     "source": "NOAA PSL ROMI (CPC OLR)",
     "trail": [
-      {
-        "date": "2026-11-11",
-        "x": 1.435,
-        "y": -0.544,
-        "amplitude": 1.535,
-        "phase": 4
-      },
       {
         "date": "2026-11-12",
         "x": 1.473,
@@ -303,30 +296,37 @@
       },
       {
         "date": "2026-12-17",
-        "x": 0.54,
-        "y": -0.334,
-        "amplitude": 0.635,
+        "x": 0.507,
+        "y": -0.244,
+        "amplitude": 0.562,
         "phase": 4
       },
       {
         "date": "2026-12-18",
-        "x": 0.769,
-        "y": -0.366,
-        "amplitude": 0.852,
+        "x": 0.702,
+        "y": -0.26,
+        "amplitude": 0.749,
         "phase": 4
       },
       {
         "date": "2026-12-19",
-        "x": 0.919,
-        "y": -0.383,
-        "amplitude": 0.996,
+        "x": 0.821,
+        "y": -0.259,
+        "amplitude": 0.861,
         "phase": 4
       },
       {
         "date": "2026-12-20",
-        "x": 1.002,
-        "y": -0.334,
-        "amplitude": 1.056,
+        "x": 0.874,
+        "y": -0.197,
+        "amplitude": 0.895,
+        "phase": 4
+      },
+      {
+        "date": "2026-12-21",
+        "x": 0.891,
+        "y": -0.116,
+        "amplitude": 0.899,
         "phase": 4
       }
     ]
@@ -450,9 +450,9 @@
     ]
   },
   "change_7d": {
-    "ao": -1.161,
-    "nao": -0.777,
-    "pna": 0.111,
+    "ao": -0.916,
+    "nao": -0.809,
+    "pna": 0.662,
     "epo": -0.355
   },
   "status": "success"
