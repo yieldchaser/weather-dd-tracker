@@ -1,12 +1,12 @@
 {
-  "timestamp": "2026-12-26T08:12:51.292Z",
+  "timestamp": "2026-12-26T14:39:47.594Z",
   "metric": "HDD",
-  "sensitivity_bcf_per_hdd": 2.25,
-  "r_squared": 0.098,
-  "percentile": 50,
+  "sensitivity_bcf_per_hdd": 0.112,
+  "r_squared": 0.1,
+  "percentile": 0,
   "base_demand": 17.7,
   "n_observations": 72,
   "window_days": 90,
-  "data_source": "seasonal_baseline_low_fit",
+  "data_source": "national_power_burn_history",
   "connected": true
 }
