@@ -1,21 +1,21 @@
 {
-  "timestamp": "2026-12-26T07:43:04.177Z",
-  "composite_score": -2.75,
-  "signal": "BEARISH",
+  "timestamp": "2026-12-26T08:43:01.796Z",
+  "composite_score": -0.5,
+  "signal": "NEUTRAL",
   "horizon": "Subseasonal \u00b7 weeks 2-6 (teleconnections, regimes, wind trend, freeze risk)",
-  "confidence": 100.0,
+  "confidence": 77.5,
   "components": [
     {
       "name": "Teleconnections Neutral Band",
       "score": 0.0
     },
     {
-      "name": "Low Weather Sensitivity (HDD arm)",
-      "score": -0.75
+      "name": "Weather Sensitivity Neutral",
+      "score": 0.0
     },
     {
-      "name": "Wind Generation Normal",
-      "score": 0.0
+      "name": "Wind Drought (Moderate)",
+      "score": 1.5
     },
     {
       "name": "Mild Pattern: Cold Locked North/West (Regime 4 (Polar Vortex))",
@@ -28,11 +28,11 @@
     "bias": "BEARISH",
     "horizon": "Days 0-15 (model consensus vs normals)"
   },
-  "agreement_pct": 100.0,
-  "divergence_note": "Aligned: 0-15 day consensus BEARISH (-0.17) and weeks 2-6 composite BEARISH (-2.75) point the same way.",
+  "agreement_pct": null,
+  "divergence_note": null,
   "detail": {
-    "bull_accumulator": 0.0,
-    "bear_accumulator": 2.75
+    "bull_accumulator": 1.5,
+    "bear_accumulator": 2.0
   },
   "system_status": {
     "teleconnections_connected": true,
