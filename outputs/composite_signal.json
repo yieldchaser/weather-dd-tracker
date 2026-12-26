@@ -1,17 +1,17 @@
 {
-  "timestamp": "2026-12-26T14:43:57.310Z",
-  "composite_score": -0.5,
+  "timestamp": "2026-12-26T15:06:19.146Z",
+  "composite_score": -1.25,
   "signal": "NEUTRAL",
   "horizon": "Subseasonal \u00b7 weeks 2-6 (teleconnections, regimes, wind trend, freeze risk)",
-  "confidence": 77.5,
+  "confidence": 85.0,
   "components": [
     {
       "name": "Teleconnections Neutral Band",
       "score": 0.0
     },
     {
-      "name": "Weather Sensitivity Neutral",
-      "score": 0.0
+      "name": "Low Weather Sensitivity (HDD arm)",
+      "score": -0.75
     },
     {
       "name": "Wind Drought (Moderate)",
@@ -32,7 +32,7 @@
   "divergence_note": null,
   "detail": {
     "bull_accumulator": 1.5,
-    "bear_accumulator": 2.0
+    "bear_accumulator": 2.75
   },
   "system_status": {
     "teleconnections_connected": true,
