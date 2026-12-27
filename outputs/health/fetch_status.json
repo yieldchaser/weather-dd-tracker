@@ -1,31 +1,41 @@
 {
- "timestamp": "2026-12-27T12:43:17Z",
+ "timestamp": "2026-12-27T13:39:30Z",
  "failed": [],
  "fetchers": {
-  "fetch_ecmwf_ens.py": {
-   "rc": 0,
-   "seconds": 1.0,
-   "tail": [
-    "--- ECMWF ENS SYNC SERVICE ---",
-    "  [SKIP] ECMWF ENS run 20261227_00Z already fetched (15 days)."
-   ]
-  },
   "fetch_nbm.py": {
    "rc": 0,
-   "seconds": 33.2,
+   "seconds": 32.1,
    "tail": [
     "  [ERR] f195 failed: No IDX / Variable not found",
     "  [ERR] f201 failed: No IDX / Variable not found",
     "  [ERR] f207 failed: No IDX / Variable not found",
     "  [ERR] f213 failed: No IDX / Variable not found",
-    "  [OK] NBM Fetch complete for 20261227_00Z. Retrieved: 77/89 slices.",
+    "  [OK] NBM Fetch complete for 20261227_06Z. Retrieved: 77/89 slices.",
     "",
-    "Fetching NBM run: 20261227_06Z via AWS S3 Byte-Range",
+    "Fetching NBM run: 20261227_12Z via AWS S3 Byte-Range",
     "  [ERR] f195 failed: No IDX / Variable not found",
     "  [ERR] f201 failed: No IDX / Variable not found",
     "  [ERR] f207 failed: No IDX / Variable not found",
     "  [ERR] f213 failed: No IDX / Variable not found",
-    "  [OK] NBM Fetch complete for 20261227_06Z. Retrieved: 77/89 slices."
+    "  [OK] NBM Fetch complete for 20261227_12Z. Retrieved: 77/89 slices."
+   ]
+  },
+  "fetch_gfs.py": {
+   "rc": 0,
+   "seconds": 51.6,
+   "tail": [
+    "",
+    "Timestep f378:",
+    "  Byte range for t2m: 408449453-409310275",
+    "  [OK] Saved 840.6 KB -> gfs.t12z.pgrb2.0p25.f378",
+    "",
+    "Timestep f384:",
+    "  Byte range for t2m: 410798344-411666007",
+    "  [OK] Saved 847.3 KB -> gfs.t12z.pgrb2.0p25.f384",
+    "",
+    "Fetch complete for 20261226_12.",
+    "  Fetched hours : [0, 6, 12, 18, 24, 30, 36, 42, 48, 54, 60, 66, 72, 78, 84, 90, 96, 102, 108, 114, 120, 126, 132, 138, 144, 150, 156, 162, 168, 174, 180, 186, 192, 198, 204, 210, 216, 222, 228, 234, 240, 246, 252, 258, 264, 270, 276, 282, 288, 294, 300, 306, 312, 318, 324, 330, 336, 342, 348, 354, 360, 366, 372, 378, 384]",
+    "  Skipped hours : []"
    ]
   },
   "fetch_gefs_subseasonal.py": {
@@ -44,12 +54,12 @@
     "[20261224_00Z] Already in tdd_master. Skipping."
    ]
   },
-  "fetch_cmc_ens.py": {
+  "fetch_ecmwf_ens.py": {
    "rc": 0,
-   "seconds": 1.0,
+   "seconds": 53.8,
    "tail": [
-    "--- CMC ENS SYNC SERVICE ---",
-    "  [SKIP] CMC ENS run 20261227_00Z already fetched (16 days)."
+    "--- ECMWF ENS SYNC SERVICE ---",
+    "  [SKIP] ECMWF ENS run 20261227_00Z already fetched (15 days)."
    ]
   },
   "fetch_wn2.py": {
@@ -62,13 +72,13 @@
   },
   "fetch_wn3.py": {
    "rc": 0,
-   "seconds": 3.1,
+   "seconds": 2.9,
    "tail": [
     "[INFO] google_weathernext3_ensemble_mean: 1 series per city (single series).",
     "  [OK] Batch fetch complete: 78/78 cities, 95.9/95.9 weight-pts (100.0% coverage).",
-    "2026-12-27 12:36:48,701 [INFO] --- GOOGLE WEATHERNEXT 3 DETECTED ON OPEN-METEO (google_weathernext3_ensemble_mean) ---",
-    "2026-12-27 12:36:49,378 [INFO] Syncing GOOGLE_WN3 from Open-Meteo (google_weathernext3_ensemble_mean) for 20261227_00...",
-    "2026-12-27 12:36:50,768 [INFO]   [OK] 20261227_00 GOOGLE_WN3: 15 days fetched from Open-Meteo!"
+    "2026-12-27 13:32:27,218 [INFO] --- GOOGLE WEATHERNEXT 3 DETECTED ON OPEN-METEO (google_weathernext3_ensemble_mean) ---",
+    "2026-12-27 13:32:27,855 [INFO] Syncing GOOGLE_WN3 from Open-Meteo (google_weathernext3_ensemble_mean) for 20261227_00...",
+    "2026-12-27 13:32:29,152 [INFO]   [OK] 20261227_00 GOOGLE_WN3: 15 days fetched from Open-Meteo!"
    ]
   },
   "fetch_aigefs.py": {
@@ -81,7 +91,7 @@
   },
   "fetch_aifs_ens.py": {
    "rc": 0,
-   "seconds": 1.0,
+   "seconds": 37.5,
    "tail": [
     "--- ECMWF AIFS ENS SYNC SERVICE ---",
     "  [SKIP] AIFS_ENS run 20261227_00Z already fetched (15 days)."
@@ -103,27 +113,9 @@
     "  [SKIP] EC46 run 20261226_00 already fetched (46 days)."
    ]
   },
-  "fetch_gfs.py": {
-   "rc": 0,
-   "seconds": 50.9,
-   "tail": [
-    "",
-    "Timestep f378:",
-    "  Byte range for t2m: 408449453-409310275",
-    "  [OK] Saved 840.6 KB -> gfs.t12z.pgrb2.0p25.f378",
-    "",
-    "Timestep f384:",
-    "  Byte range for t2m: 410798344-411666007",
-    "  [OK] Saved 847.3 KB -> gfs.t12z.pgrb2.0p25.f384",
-    "",
-    "Fetch complete for 20261226_12.",
-    "  Fetched hours : [0, 6, 12, 18, 24, 30, 36, 42, 48, 54, 60, 66, 72, 78, 84, 90, 96, 102, 108, 114, 120, 126, 132, 138, 144, 150, 156, 162, 168, 174, 180, 186, 192, 198, 204, 210, 216, 222, 228, 234, 240, 246, 252, 258, 264, 270, 276, 282, 288, 294, 300, 306, 312, 318, 324, 330, 336, 342, 348, 354, 360, 366, 372, 378, 384]",
-    "  Skipped hours : []"
-   ]
-  },
   "fetch_gefs.py": {
    "rc": 0,
-   "seconds": 77.5,
+   "seconds": 76.7,
    "tail": [
     "",
     "Fetching GEFS run: 20261227_06Z via AWS S3 Byte-Range",
@@ -139,50 +131,57 @@
     "     Successfully retrieved: 2015/2015 slices."
    ]
   },
-  "fetch_ecmwf_aifs.py": {
-   "rc": 0,
-   "seconds": 186.1,
-   "tail": [
-    "<multiple>:  82%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258f | 11.6M/14.1M [00:27<00:05, 489kB/s]",
-    "<multiple>:  84%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258d | 11.9M/14.1M [00:27<00:04, 492kB/s]",
-    "<multiple>:  86%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258c | 12.1M/14.1M [00:28<00:04, 492kB/s]",
-    "<multiple>:  87%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258b | 12.3M/14.1M [00:28<00:03, 493kB/s]",
-    "<multiple>:  89%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2589 | 12.5M/14.1M [00:29<00:03, 497kB/s]",
-    "<multiple>:  90%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588 | 12.8M/14.1M [00:29<00:02, 500kB/s]",
-    "<multiple>:  92%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258f| 13.0M/14.1M [00:29<00:02, 500kB/s]",
-    "<multiple>:  94%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258e| 13.2M/14.1M [00:30<00:01, 500kB/s]",
-    "<multiple>:  95%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258c| 13.4M/14.1M [00:30<00:01, 501kB/s]",
-    "<multiple>:  97%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258b| 13.7M/14.1M [00:31<00:00, 503kB/s]",
-    "<multiple>:  98%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258a| 13.9M/14.1M [00:31<00:00, 505kB/s]",
-    "<multiple>: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 14.1M/14.1M [00:32<00:00, 507kB/s]"
-   ]
-  },
   "fetch_ecmwf_ifs.py": {
    "rc": 0,
-   "seconds": 192.6,
+   "seconds": 119.7,
    "tail": [
-    "<multiple>:  82%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258f | 15.3M/18.6M [00:31<00:06, 510kB/s]",
-    "<multiple>:  84%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258e | 15.6M/18.6M [00:32<00:06, 508kB/s]",
-    "<multiple>:  85%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258c | 15.9M/18.6M [00:33<00:05, 510kB/s]",
-    "<multiple>:  87%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258b | 16.2M/18.6M [00:33<00:05, 511kB/s]",
-    "<multiple>:  89%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258a | 16.5M/18.6M [00:34<00:04, 514kB/s]",
-    "<multiple>:  90%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588 | 16.8M/18.6M [00:34<00:03, 514kB/s]",
-    "<multiple>:  92%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258f| 17.1M/18.6M [00:35<00:03, 510kB/s]",
-    "<multiple>:  93%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258e| 17.4M/18.6M [00:36<00:02, 512kB/s]",
-    "<multiple>:  95%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258c| 17.7M/18.6M [00:36<00:01, 514kB/s]",
-    "<multiple>:  97%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258b| 18.0M/18.6M [00:37<00:01, 515kB/s]",
-    "<multiple>:  98%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258a| 18.3M/18.6M [00:38<00:00, 516kB/s]",
-    "<multiple>: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 18.6M/18.6M [00:38<00:00, 517kB/s]"
+    "<multiple>:  82%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258f | 15.3M/18.6M [00:09<00:02, 1.60MB/s]",
+    "<multiple>:  84%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258e | 15.6M/18.6M [00:09<00:01, 1.62MB/s]",
+    "<multiple>:  85%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258c | 15.9M/18.6M [00:10<00:01, 1.63MB/s]",
+    "<multiple>:  87%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258b | 16.2M/18.6M [00:10<00:01, 1.65MB/s]",
+    "<multiple>:  89%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258a | 16.5M/18.6M [00:10<00:01, 1.66MB/s]",
+    "<multiple>:  90%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588 | 16.8M/18.6M [00:10<00:01, 1.66MB/s]",
+    "<multiple>:  92%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258f| 17.1M/18.6M [00:10<00:00, 1.66MB/s]",
+    "<multiple>:  93%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258e| 17.4M/18.6M [00:11<00:00, 1.67MB/s]",
+    "<multiple>:  95%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258c| 17.7M/18.6M [00:11<00:00, 1.63MB/s]",
+    "<multiple>:  97%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258b| 18.0M/18.6M [00:11<00:00, 1.64MB/s]",
+    "<multiple>:  98%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258a| 18.3M/18.6M [00:11<00:00, 1.64MB/s]",
+    "<multiple>: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 18.6M/18.6M [00:11<00:00, 1.65MB/s]"
+   ]
+  },
+  "fetch_cmc_ens.py": {
+   "rc": 0,
+   "seconds": 1.1,
+   "tail": [
+    "--- CMC ENS SYNC SERVICE ---",
+    "  [SKIP] CMC ENS run 20261227_00Z already fetched (16 days)."
+   ],
+   "retried_after": [
+    "  [SKIP] Open-Meteo run metadata unavailable; not guessing a cycle label."
+   ]
+  },
+  "fetch_ecmwf_aifs.py": {
+   "rc": 0,
+   "seconds": 128.3,
+   "tail": [
+    "<multiple>:  82%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258f | 11.6M/14.1M [00:18<00:04, 649kB/s]",
+    "<multiple>:  84%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258d | 11.9M/14.1M [00:18<00:03, 649kB/s]",
+    "<multiple>:  86%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258c | 12.1M/14.1M [00:19<00:03, 649kB/s]",
+    "<multiple>:  87%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258b | 12.3M/14.1M [00:19<00:02, 642kB/s]",
+    "<multiple>:  89%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2589 | 12.5M/14.1M [00:20<00:02, 646kB/s]",
+    "<multiple>:  90%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588 | 12.8M/14.1M [00:20<00:02, 642kB/s]",
+    "<multiple>:  92%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258f| 13.0M/14.1M [00:20<00:01, 646kB/s]",
+    "<multiple>:  94%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258e| 13.2M/14.1M [00:21<00:01, 649kB/s]",
+    "<multiple>:  95%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258c| 13.4M/14.1M [00:21<00:01, 649kB/s]",
+    "<multiple>:  97%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258b| 13.7M/14.1M [00:21<00:00, 651kB/s]",
+    "<multiple>:  98%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258a| 13.9M/14.1M [00:22<00:00, 650kB/s]",
+    "<multiple>: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 14.1M/14.1M [00:22<00:00, 651kB/s]"
    ]
   },
   "fetch_hrrr.py": {
    "rc": 0,
-   "seconds": 18.6,
+   "seconds": 22.5,
    "tail": [
-    "",
-    "Syncing HRRR run: 20261227_09Z (t2m only via byte-range)",
-    "Targeting 18 forecast hours.",
-    "  [OK] HRRR 20261227_09Z sync complete. (19 slices)",
     "",
     "Syncing HRRR run: 20261227_10Z (t2m only via byte-range)",
     "Targeting 18 forecast hours.",
@@ -190,12 +189,16 @@
     "",
     "Syncing HRRR run: 20261227_11Z (t2m only via byte-range)",
     "Targeting 18 forecast hours.",
-    "  [OK] HRRR 20261227_11Z sync complete. (19 slices)"
+    "  [OK] HRRR 20261227_11Z sync complete. (19 slices)",
+    "",
+    "Syncing HRRR run: 20261227_12Z (t2m only via byte-range)",
+    "Targeting 48 forecast hours.",
+    "  [OK] HRRR 20261227_12Z sync complete. (35 slices)"
    ]
   },
   "fetch_icon.py": {
    "rc": 0,
-   "seconds": 0.4,
+   "seconds": 0.7,
    "tail": [
     "Fetching ICON (Open-Meteo) across 78 demand cities (batched)...",
     "  [INFO] icon_seamless: 1 series per city (single series).",
@@ -207,7 +210,7 @@
   },
   "fetch_historical_eia_normals.py": {
    "rc": 0,
-   "seconds": 7.0,
+   "seconds": 7.5,
    "tail": [
     "--- Fetching Historical EIA Degree Days ---",
     "  [OK] Saved 1294 historical monthly degree day records.",
@@ -217,15 +220,15 @@
   },
   "fetch_historical_weather.py": {
    "rc": 0,
-   "seconds": 0.3,
+   "seconds": 0.4,
    "tail": [
     "--- Fetching Historical Weather (Open-Meteo ERA5) ---",
-    "  [SKIP] refreshed 1.0 h ago (every 6 h)"
+    "  [SKIP] refreshed 1.9 h ago (every 6 h)"
    ]
   },
   "fetch_rrfs.py": {
    "rc": 0,
-   "seconds": 73.0,
+   "seconds": 73.5,
    "tail": [
     "--- RRFS SYNC SERVICE ---",
     "  Complete runs on NOMADS: ['20261226_00', '20261226_06', '20261226_12', '20261226_18', '20261227_00', '20261227_06']; syncing ['20261227_06']",
@@ -236,25 +239,25 @@
   },
   "fetch_hgefs_grib.py": {
    "rc": 0,
-   "seconds": 230.4,
+   "seconds": 222.3,
    "tail": [
-    "  [OK] Saved 387.5 KB -> hgefs.t18z.sfc.avg.f186.grib2",
-    "  [OK] Saved 389.9 KB -> hgefs.t18z.sfc.avg.f192.grib2",
-    "  [OK] Saved 386.1 KB -> hgefs.t18z.sfc.avg.f198.grib2",
-    "  [OK] Saved 384.6 KB -> hgefs.t18z.sfc.avg.f204.grib2",
-    "  [OK] Saved 387.7 KB -> hgefs.t18z.sfc.avg.f210.grib2",
-    "  [OK] Saved 389.8 KB -> hgefs.t18z.sfc.avg.f216.grib2",
-    "  [OK] Saved 386.2 KB -> hgefs.t18z.sfc.avg.f222.grib2",
-    "  [OK] Saved 384.7 KB -> hgefs.t18z.sfc.avg.f228.grib2",
-    "  [OK] Saved 387.6 KB -> hgefs.t18z.sfc.avg.f234.grib2",
-    "  [OK] Saved 390.4 KB -> hgefs.t18z.sfc.avg.f240.grib2",
+    "  [OK] Saved 389.9 KB -> hgefs.t00z.sfc.avg.f186.grib2",
+    "  [OK] Saved 386.6 KB -> hgefs.t00z.sfc.avg.f192.grib2",
+    "  [OK] Saved 384.5 KB -> hgefs.t00z.sfc.avg.f198.grib2",
+    "  [OK] Saved 387.1 KB -> hgefs.t00z.sfc.avg.f204.grib2",
+    "  [OK] Saved 390.3 KB -> hgefs.t00z.sfc.avg.f210.grib2",
+    "  [OK] Saved 386.6 KB -> hgefs.t00z.sfc.avg.f216.grib2",
+    "  [OK] Saved 384.9 KB -> hgefs.t00z.sfc.avg.f222.grib2",
+    "  [OK] Saved 387.6 KB -> hgefs.t00z.sfc.avg.f228.grib2",
+    "  [OK] Saved 389.9 KB -> hgefs.t00z.sfc.avg.f234.grib2",
+    "  [OK] Saved 386.0 KB -> hgefs.t00z.sfc.avg.f240.grib2",
     "",
-    "Fetch complete for HGEFS 20261226_18."
+    "Fetch complete for HGEFS 20261227_00."
    ]
   },
   "fetch_aigfs_grib.py": {
    "rc": 0,
-   "seconds": 319.0,
+   "seconds": 317.2,
    "tail": [
     "  [OK] Saved 513.8 KB -> aigfs.t00z.sfc.f294.grib2",
     "  [OK] Saved 517.8 KB -> aigfs.t00z.sfc.f300.grib2",
@@ -272,7 +275,7 @@
   },
   "fetch_aigefs_grib.py": {
    "rc": 0,
-   "seconds": 346.6,
+   "seconds": 357.8,
    "tail": [
     "  [OK] Saved 418.0 KB -> aigefs.t00z.sfc.avg.f330.grib2",
     "  [OK] Saved 414.8 KB -> aigefs.t00z.sfc.avg.f336.grib2",
