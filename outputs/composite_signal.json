@@ -1,13 +1,13 @@
 {
-  "timestamp": "2026-12-28T01:47:53.679Z",
-  "composite_score": 0.75,
+  "timestamp": "2026-12-28T03:24:41.783Z",
+  "composite_score": -0.55,
   "signal": "NEUTRAL",
   "horizon": "Subseasonal \u00b7 weeks 2-6 (teleconnections, regimes, wind trend, freeze risk)",
-  "confidence": 77.5,
+  "confidence": 85.0,
   "components": [
     {
-      "name": "Teleconnections Neutral Band",
-      "score": 0.0
+      "name": "Teleconnections Warm Anomaly",
+      "score": -1.3
     },
     {
       "name": "Weather Sensitivity Neutral",
@@ -32,7 +32,7 @@
   "divergence_note": null,
   "detail": {
     "bull_accumulator": 1.5,
-    "bear_accumulator": 0.75
+    "bear_accumulator": 2.05
   },
   "system_status": {
     "teleconnections_connected": true,
