@@ -493,6 +493,25 @@
     ],
     "ECMWF_AIFS": [
         {
+            "latest": "20261228_00",
+            "file": "ECMWF_AIFS_anom_20261228_00.gif",
+            "kind": "anom"
+        },
+        {
+            "latest": "20261228_00",
+            "file": "ECMWF_AIFS_shift_20261228_00_vs_20261227_18.gif",
+            "kind": "shift",
+            "previous": "20261227_18",
+            "hours": 6
+        },
+        {
+            "latest": "20261228_00",
+            "file": "ECMWF_AIFS_shift_20261228_00_vs_20261227_12.gif",
+            "kind": "shift",
+            "previous": "20261227_12",
+            "hours": 12
+        },
+        {
             "latest": "20261227_18",
             "file": "ECMWF_AIFS_anom_20261227_18.gif",
             "kind": "anom"
@@ -510,11 +529,6 @@
             "kind": "shift",
             "previous": "20261227_06",
             "hours": 12
-        },
-        {
-            "latest": "20261227_12",
-            "file": "ECMWF_AIFS_anom_20261227_12.gif",
-            "kind": "anom"
         },
         {
             "latest": "20261227_12",
@@ -556,20 +570,6 @@
             "file": "ECMWF_AIFS_shift_20261227_00_vs_20261226_12.gif",
             "kind": "shift",
             "previous": "20261226_12",
-            "hours": 12
-        },
-        {
-            "latest": "20261226_18",
-            "file": "ECMWF_AIFS_shift_20261226_18_vs_20261226_12.gif",
-            "kind": "shift",
-            "previous": "20261226_12",
-            "hours": 6
-        },
-        {
-            "latest": "20261226_18",
-            "file": "ECMWF_AIFS_shift_20261226_18_vs_20261226_06.gif",
-            "kind": "shift",
-            "previous": "20261226_06",
             "hours": 12
         }
     ],
@@ -751,6 +751,32 @@
     ],
     "GFS": [
         {
+            "latest": "20261228_00",
+            "file": "GFS_anom_20261228_00.gif",
+            "kind": "anom"
+        },
+        {
+            "latest": "20261228_00",
+            "file": "GFS_shift_20261228_00_vs_20261227_18.gif",
+            "kind": "shift",
+            "previous": "20261227_18",
+            "hours": 6
+        },
+        {
+            "latest": "20261228_00",
+            "file": "GFS_shift_20261228_00_vs_20261227_12.gif",
+            "kind": "shift",
+            "previous": "20261227_12",
+            "hours": 12
+        },
+        {
+            "latest": "20261228_00",
+            "file": "GFS_shift_20261228_00_vs_20261227_06.gif",
+            "kind": "shift",
+            "previous": "20261227_06",
+            "hours": 18
+        },
+        {
             "latest": "20261227_18",
             "file": "GFS_anom_20261227_18.gif",
             "kind": "anom"
@@ -778,11 +804,6 @@
         },
         {
             "latest": "20261227_12",
-            "file": "GFS_anom_20261227_12.gif",
-            "kind": "anom"
-        },
-        {
-            "latest": "20261227_12",
             "file": "GFS_shift_20261227_12_vs_20261227_06.gif",
             "kind": "shift",
             "previous": "20261227_06",
@@ -807,27 +828,6 @@
             "file": "GFS_shift_20261227_06_vs_20261227_00.gif",
             "kind": "shift",
             "previous": "20261227_00",
-            "hours": 6
-        },
-        {
-            "latest": "20261227_06",
-            "file": "GFS_shift_20261227_06_vs_20261226_18.gif",
-            "kind": "shift",
-            "previous": "20261226_18",
-            "hours": 12
-        },
-        {
-            "latest": "20261227_06",
-            "file": "GFS_shift_20261227_06_vs_20261226_12.gif",
-            "kind": "shift",
-            "previous": "20261226_12",
-            "hours": 18
-        },
-        {
-            "latest": "20261227_00",
-            "file": "GFS_shift_20261227_00_vs_20261226_18.gif",
-            "kind": "shift",
-            "previous": "20261226_18",
             "hours": 6
         }
     ],
@@ -1079,6 +1079,32 @@
     ],
     "HRRR": [
         {
+            "latest": "20261228_04",
+            "file": "HRRR_anom_20261228_04.gif",
+            "kind": "anom"
+        },
+        {
+            "latest": "20261228_04",
+            "file": "HRRR_shift_20261228_04_vs_20261228_03.gif",
+            "kind": "shift",
+            "previous": "20261228_03",
+            "hours": 1
+        },
+        {
+            "latest": "20261228_04",
+            "file": "HRRR_shift_20261228_04_vs_20261228_02.gif",
+            "kind": "shift",
+            "previous": "20261228_02",
+            "hours": 2
+        },
+        {
+            "latest": "20261228_04",
+            "file": "HRRR_shift_20261228_04_vs_20261228_01.gif",
+            "kind": "shift",
+            "previous": "20261228_01",
+            "hours": 3
+        },
+        {
             "latest": "20261228_02",
             "file": "HRRR_anom_20261228_02.gif",
             "kind": "anom"
@@ -1106,11 +1132,6 @@
         },
         {
             "latest": "20261228_01",
-            "file": "HRRR_anom_20261228_01.gif",
-            "kind": "anom"
-        },
-        {
-            "latest": "20261228_01",
             "file": "HRRR_shift_20261228_01_vs_20261228_00.gif",
             "kind": "shift",
             "previous": "20261228_00",
@@ -1135,27 +1156,6 @@
             "file": "HRRR_shift_20261228_00_vs_20261227_23.gif",
             "kind": "shift",
             "previous": "20261227_23",
-            "hours": 1
-        },
-        {
-            "latest": "20261228_00",
-            "file": "HRRR_shift_20261228_00_vs_20261227_22.gif",
-            "kind": "shift",
-            "previous": "20261227_22",
-            "hours": 2
-        },
-        {
-            "latest": "20261228_00",
-            "file": "HRRR_shift_20261228_00_vs_20261227_21.gif",
-            "kind": "shift",
-            "previous": "20261227_21",
-            "hours": 3
-        },
-        {
-            "latest": "20261227_23",
-            "file": "HRRR_shift_20261227_23_vs_20261227_22.gif",
-            "kind": "shift",
-            "previous": "20261227_22",
             "hours": 1
         }
     ],
