@@ -1,10 +1,18 @@
 {
- "timestamp": "2026-12-29T17:24:35.663562Z",
+ "timestamp": "2026-12-29T22:41:37.826775Z",
  "definition": "500 hPa height anomaly, box mean 55-65N 160-125W (cos-weighted), GFS analysis; calibrated to the NOAA PSL EPO by regression",
  "calibration": {
-  "ok": false
+  "ok": true,
+  "a": 1.6529,
+  "b": -1.07184,
+  "r": -0.873,
+  "n": 2105,
+  "overlap": [
+   "2021-03-23",
+   "2026-12-26"
+  ]
  },
- "psl_last_date": null,
+ "psl_last_date": "2026-12-26",
  "history_span": [
   "2021-03-23",
   "2026-12-28"
@@ -14,377 +22,377 @@
   {
    "date": "2026-10-15",
    "anom_m": 34.9,
-   "psl_equiv": null
+   "psl_equiv": -35.766
   },
   {
    "date": "2026-10-16",
    "anom_m": -28.3,
-   "psl_equiv": null
+   "psl_equiv": 31.97
   },
   {
    "date": "2026-10-17",
    "anom_m": -54.5,
-   "psl_equiv": null
+   "psl_equiv": 60.037
   },
   {
    "date": "2026-10-18",
    "anom_m": 5.2,
-   "psl_equiv": null
+   "psl_equiv": -3.973
   },
   {
    "date": "2026-10-19",
    "anom_m": 36.1,
-   "psl_equiv": null
+   "psl_equiv": -37.058
   },
   {
    "date": "2026-10-20",
    "anom_m": -15.9,
-   "psl_equiv": null
+   "psl_equiv": 18.744
   },
   {
    "date": "2026-10-21",
    "anom_m": -71.4,
-   "psl_equiv": null
+   "psl_equiv": 78.183
   },
   {
    "date": "2026-10-22",
    "anom_m": -10.2,
-   "psl_equiv": null
+   "psl_equiv": 12.634
   },
   {
    "date": "2026-10-23",
    "anom_m": 105.8,
-   "psl_equiv": null
+   "psl_equiv": -111.762
   },
   {
    "date": "2026-10-24",
    "anom_m": 198.1,
-   "psl_equiv": null
+   "psl_equiv": -210.696
   },
   {
    "date": "2026-10-25",
    "anom_m": 203.3,
-   "psl_equiv": null
+   "psl_equiv": -216.29
   },
   {
    "date": "2026-10-26",
    "anom_m": 174.1,
-   "psl_equiv": null
+   "psl_equiv": -184.996
   },
   {
    "date": "2026-10-27",
    "anom_m": 191.5,
-   "psl_equiv": null
+   "psl_equiv": -203.638
   },
   {
    "date": "2026-10-28",
    "anom_m": 213.0,
-   "psl_equiv": null
+   "psl_equiv": -226.647
   },
   {
    "date": "2026-10-29",
    "anom_m": 190.2,
-   "psl_equiv": null
+   "psl_equiv": -202.227
   },
   {
    "date": "2026-10-30",
    "anom_m": 87.5,
-   "psl_equiv": null
+   "psl_equiv": -92.152
   },
   {
    "date": "2026-10-31",
    "anom_m": -18.4,
-   "psl_equiv": null
+   "psl_equiv": 21.428
   },
   {
    "date": "2026-11-01",
    "anom_m": -26.6,
-   "psl_equiv": null
+   "psl_equiv": 30.111
   },
   {
    "date": "2026-11-02",
    "anom_m": -3.5,
-   "psl_equiv": null
+   "psl_equiv": 5.421
   },
   {
    "date": "2026-11-03",
    "anom_m": 4.7,
-   "psl_equiv": null
+   "psl_equiv": -3.337
   },
   {
    "date": "2026-11-04",
    "anom_m": -2.5,
-   "psl_equiv": null
+   "psl_equiv": 4.331
   },
   {
    "date": "2026-11-05",
    "anom_m": -49.0,
-   "psl_equiv": null
+   "psl_equiv": 54.221
   },
   {
    "date": "2026-11-06",
    "anom_m": -92.5,
-   "psl_equiv": null
+   "psl_equiv": 100.754
   },
   {
    "date": "2026-11-07",
    "anom_m": -49.1,
-   "psl_equiv": null
+   "psl_equiv": 54.305
   },
   {
    "date": "2026-11-08",
    "anom_m": -68.8,
-   "psl_equiv": null
+   "psl_equiv": 75.443
   },
   {
    "date": "2026-11-09",
    "anom_m": -46.3,
-   "psl_equiv": null
+   "psl_equiv": 51.247
   },
   {
    "date": "2026-11-10",
    "anom_m": -62.7,
-   "psl_equiv": null
+   "psl_equiv": 68.819
   },
   {
    "date": "2026-11-11",
    "anom_m": -69.9,
-   "psl_equiv": null
+   "psl_equiv": 76.526
   },
   {
    "date": "2026-11-12",
    "anom_m": -82.9,
-   "psl_equiv": null
+   "psl_equiv": 90.494
   },
   {
    "date": "2026-11-13",
    "anom_m": -43.1,
-   "psl_equiv": null
+   "psl_equiv": 47.8
   },
   {
    "date": "2026-11-14",
    "anom_m": -58.8,
-   "psl_equiv": null
+   "psl_equiv": 64.719
   },
   {
    "date": "2026-11-15",
    "anom_m": -59.5,
-   "psl_equiv": null
+   "psl_equiv": 65.381
   },
   {
    "date": "2026-11-16",
    "anom_m": -80.2,
-   "psl_equiv": null
+   "psl_equiv": 87.623
   },
   {
    "date": "2026-11-17",
    "anom_m": -9.2,
-   "psl_equiv": null
+   "psl_equiv": 11.511
   },
   {
    "date": "2026-11-18",
    "anom_m": 72.6,
-   "psl_equiv": null
+   "psl_equiv": -76.151
   },
   {
    "date": "2026-11-19",
    "anom_m": 50.3,
-   "psl_equiv": null
+   "psl_equiv": -52.24
   },
   {
    "date": "2026-11-20",
    "anom_m": 17.8,
-   "psl_equiv": null
+   "psl_equiv": -17.453
   },
   {
    "date": "2026-11-21",
    "anom_m": 47.5,
-   "psl_equiv": null
+   "psl_equiv": -49.254
   },
   {
    "date": "2026-11-22",
    "anom_m": 64.2,
-   "psl_equiv": null
+   "psl_equiv": -67.145
   },
   {
    "date": "2026-11-23",
    "anom_m": 54.6,
-   "psl_equiv": null
+   "psl_equiv": -56.835
   },
   {
    "date": "2026-11-24",
    "anom_m": 5.8,
-   "psl_equiv": null
+   "psl_equiv": -4.526
   },
   {
    "date": "2026-11-25",
    "anom_m": -31.4,
-   "psl_equiv": null
+   "psl_equiv": 35.257
   },
   {
    "date": "2026-11-26",
    "anom_m": -1.8,
-   "psl_equiv": null
+   "psl_equiv": 3.617
   },
   {
    "date": "2026-11-27",
    "anom_m": 0.2,
-   "psl_equiv": null
+   "psl_equiv": 1.417
   },
   {
    "date": "2026-11-28",
    "anom_m": 25.2,
-   "psl_equiv": null
+   "psl_equiv": -25.318
   },
   {
    "date": "2026-11-29",
    "anom_m": 3.6,
-   "psl_equiv": null
+   "psl_equiv": -2.194
   },
   {
    "date": "2026-11-30",
    "anom_m": -39.6,
-   "psl_equiv": null
+   "psl_equiv": 44.093
   },
   {
    "date": "2026-12-01",
    "anom_m": -118.3,
-   "psl_equiv": null
+   "psl_equiv": 128.462
   },
   {
    "date": "2026-12-02",
    "anom_m": -133.6,
-   "psl_equiv": null
+   "psl_equiv": 144.894
   },
   {
    "date": "2026-12-03",
    "anom_m": -106.3,
-   "psl_equiv": null
+   "psl_equiv": 115.593
   },
   {
    "date": "2026-12-04",
    "anom_m": -68.8,
-   "psl_equiv": null
+   "psl_equiv": 75.368
   },
   {
    "date": "2026-12-05",
    "anom_m": -3.7,
-   "psl_equiv": null
+   "psl_equiv": 5.668
   },
   {
    "date": "2026-12-06",
    "anom_m": -28.9,
-   "psl_equiv": null
+   "psl_equiv": 32.609
   },
   {
    "date": "2026-12-07",
    "anom_m": -67.8,
-   "psl_equiv": null
+   "psl_equiv": 74.355
   },
   {
    "date": "2026-12-08",
    "anom_m": -90.4,
-   "psl_equiv": null
+   "psl_equiv": 98.562
   },
   {
    "date": "2026-12-09",
    "anom_m": -69.3,
-   "psl_equiv": null
+   "psl_equiv": 75.936
   },
   {
    "date": "2026-12-10",
    "anom_m": -52.8,
-   "psl_equiv": null
+   "psl_equiv": 58.259
   },
   {
    "date": "2026-12-11",
    "anom_m": 16.8,
-   "psl_equiv": null
+   "psl_equiv": -16.31
   },
   {
    "date": "2026-12-12",
    "anom_m": -0.7,
-   "psl_equiv": null
+   "psl_equiv": 2.427
   },
   {
    "date": "2026-12-13",
    "anom_m": -47.9,
-   "psl_equiv": null
+   "psl_equiv": 53.025
   },
   {
    "date": "2026-12-14",
    "anom_m": -106.4,
-   "psl_equiv": null
+   "psl_equiv": 115.676
   },
   {
    "date": "2026-12-15",
    "anom_m": -99.2,
-   "psl_equiv": null
+   "psl_equiv": 107.968
   },
   {
    "date": "2026-12-16",
    "anom_m": -83.2,
-   "psl_equiv": null
+   "psl_equiv": 90.868
   },
   {
    "date": "2026-12-17",
    "anom_m": -133.3,
-   "psl_equiv": null
+   "psl_equiv": 144.536
   },
   {
    "date": "2026-12-18",
    "anom_m": -153.8,
-   "psl_equiv": null
+   "psl_equiv": 166.527
   },
   {
    "date": "2026-12-19",
    "anom_m": -111.6,
-   "psl_equiv": null
+   "psl_equiv": 121.23
   },
   {
    "date": "2026-12-20",
    "anom_m": -40.8,
-   "psl_equiv": null
+   "psl_equiv": 45.358
   },
   {
    "date": "2026-12-21",
    "anom_m": -25.4,
-   "psl_equiv": null
+   "psl_equiv": 28.85
   },
   {
    "date": "2026-12-22",
    "anom_m": -58.5,
-   "psl_equiv": null
+   "psl_equiv": 64.406
   },
   {
    "date": "2026-12-23",
    "anom_m": -128.4,
-   "psl_equiv": null
+   "psl_equiv": 139.282
   },
   {
    "date": "2026-12-24",
    "anom_m": -178.0,
-   "psl_equiv": null
+   "psl_equiv": 192.431
   },
   {
    "date": "2026-12-25",
    "anom_m": -141.8,
-   "psl_equiv": null
+   "psl_equiv": 153.675
   },
   {
    "date": "2026-12-26",
    "anom_m": -104.9,
-   "psl_equiv": null
+   "psl_equiv": 114.037
   },
   {
    "date": "2026-12-27",
    "anom_m": -97.8,
-   "psl_equiv": null
+   "psl_equiv": 106.512
   },
   {
    "date": "2026-12-28",
    "anom_m": -163.7,
-   "psl_equiv": null
+   "psl_equiv": 177.09
   }
  ],
  "forecast": {
@@ -408,24 +416,41 @@
     "2027-01-13"
    ],
    "anom_m": [
-    -195.6,
-    -126.3,
-    -35.4,
-    -9.2,
-    -45.0,
-    -49.3,
-    -68.8,
-    -53.0,
-    -54.0,
-    -83.9,
-    -80.1,
-    -26.7,
-    16.4,
-    16.7,
-    -12.2,
-    -42.1
+    -196.0,
+    -125.2,
+    -33.8,
+    -1.7,
+    -13.2,
+    -20.2,
+    -41.4,
+    -34.4,
+    -49.1,
+    -56.3,
+    -47.7,
+    -38.6,
+    0.4,
+    41.1,
+    84.1,
+    112.8
    ],
-   "psl_equiv": null
+   "psl_equiv": [
+    211.787,
+    135.863,
+    37.919,
+    3.508,
+    15.807,
+    23.271,
+    46.006,
+    38.568,
+    54.323,
+    61.967,
+    52.815,
+    42.992,
+    1.246,
+    -42.41,
+    -88.499,
+    -119.281
+   ]
   },
   "ECMWF": {
    "dates": [
@@ -446,23 +471,39 @@
     "2027-01-12"
    ],
    "anom_m": [
-    -193.7,
-    -130.2,
-    -45.6,
-    -27.6,
-    -79.6,
-    -99.5,
-    -90.7,
-    -40.8,
-    -47.8,
-    -49.5,
-    -26.0,
-    -77.6,
-    -155.3,
-    -155.1,
-    -142.1
+    -193.5,
+    -128.6,
+    -41.6,
+    -18.4,
+    -62.9,
+    -69.5,
+    -71.9,
+    -88.3,
+    -97.3,
+    -66.4,
+    -52.0,
+    -80.1,
+    -64.1,
+    -55.4,
+    -76.9
    ],
-   "psl_equiv": null
+   "psl_equiv": [
+    209.108,
+    139.507,
+    46.28,
+    21.408,
+    69.078,
+    76.113,
+    78.697,
+    96.34,
+    105.985,
+    72.793,
+    57.424,
+    87.473,
+    70.379,
+    61.023,
+    84.067
+   ]
   }
  },
  "status": "success"
