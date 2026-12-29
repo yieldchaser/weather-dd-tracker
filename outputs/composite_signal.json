@@ -1,7 +1,7 @@
 {
-  "timestamp": "2026-12-29T07:46:19.382Z",
-  "composite_score": -1.25,
-  "signal": "NEUTRAL",
+  "timestamp": "2026-12-29T08:44:03.551Z",
+  "composite_score": -2.25,
+  "signal": "BEARISH",
   "horizon": "Subseasonal \u00b7 weeks 2-6 (teleconnections, regimes, wind trend, freeze risk)",
   "confidence": 85.0,
   "components": [
@@ -14,8 +14,8 @@
       "score": 0.0
     },
     {
-      "name": "Wind Drought (Persistent)",
-      "score": 2.5
+      "name": "Wind Drought (Moderate)",
+      "score": 1.5
     },
     {
       "name": "Mild East, Block Aloft, latent cold (Regime 1 (Arctic Block / Ridge East / Trough West))",
@@ -28,10 +28,10 @@
     "bias": "STRONG BEAR",
     "horizon": "Days 0-15 (model consensus vs normals)"
   },
-  "agreement_pct": null,
-  "divergence_note": null,
+  "agreement_pct": 100.0,
+  "divergence_note": "Aligned: 0-15 day consensus STRONG BEAR (-0.60) and weeks 2-6 composite BEARISH (-2.25) point the same way.",
   "detail": {
-    "bull_accumulator": 2.5,
+    "bull_accumulator": 1.5,
     "bear_accumulator": 3.75
   },
   "system_status": {
