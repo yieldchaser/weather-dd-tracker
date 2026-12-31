@@ -1,14 +1,14 @@
 {
-  "timestamp": "2026-12-31T13:04:31.415460Z",
-  "ao": 1.731,
-  "nao": 1.963,
-  "pna": 0.237,
+  "timestamp": "2026-12-31T17:27:21.743597Z",
+  "ao": 1.138,
+  "nao": 2.069,
+  "pna": 0.163,
   "epo": null,
-  "composite_score": 22,
+  "composite_score": 26,
   "as_of": {
-    "AO": "2026-12-28",
-    "NAO": "2026-12-28",
-    "PNA": "2026-12-28"
+    "AO": "2026-12-29",
+    "NAO": "2026-12-29",
+    "PNA": "2026-12-29"
   },
   "stale_indices": [],
   "sources": {
@@ -26,34 +26,27 @@
     },
     {
       "year": 2014,
-      "distance": 1.64,
+      "distance": 1.56,
       "window": "Jan 01\u2013Mar 01",
       "next30_hdd_anomaly": 2.6,
       "next31_60_hdd_anomaly": 10.7
     },
     {
-      "year": 2004,
-      "distance": 1.68,
+      "year": 1994,
+      "distance": 1.71,
       "window": "Jan 01\u2013Mar 01",
-      "next30_hdd_anomaly": 0.3,
-      "next31_60_hdd_anomaly": -0.7
+      "next30_hdd_anomaly": -2.9,
+      "next31_60_hdd_anomaly": 2.4
     }
   ],
   "mjo": {
     "phase": 7,
-    "amplitude": 0.85,
+    "amplitude": 0.856,
     "active": false,
-    "as_of": "2026-12-26",
+    "as_of": "2026-12-27",
     "stale": false,
     "source": "NOAA PSL ROMI (CPC OLR)",
     "trail": [
-      {
-        "date": "2026-11-17",
-        "x": 0.896,
-        "y": -0.04,
-        "amplitude": 0.897,
-        "phase": 4
-      },
       {
         "date": "2026-11-18",
         "x": 0.719,
@@ -301,30 +294,37 @@
       },
       {
         "date": "2026-12-23",
-        "x": 0.195,
-        "y": 0.613,
-        "amplitude": 0.643,
+        "x": 0.214,
+        "y": 0.63,
+        "amplitude": 0.665,
         "phase": 6
       },
       {
         "date": "2026-12-24",
-        "x": 0.037,
-        "y": 0.7,
-        "amplitude": 0.701,
+        "x": 0.079,
+        "y": 0.708,
+        "amplitude": 0.712,
         "phase": 6
       },
       {
         "date": "2026-12-25",
-        "x": -0.106,
-        "y": 0.776,
-        "amplitude": 0.783,
+        "x": -0.037,
+        "y": 0.774,
+        "amplitude": 0.775,
         "phase": 7
       },
       {
         "date": "2026-12-26",
-        "x": -0.17,
-        "y": 0.833,
-        "amplitude": 0.85,
+        "x": -0.077,
+        "y": 0.821,
+        "amplitude": 0.825,
+        "phase": 7
+      },
+      {
+        "date": "2026-12-27",
+        "x": -0.112,
+        "y": 0.849,
+        "amplitude": 0.856,
         "phase": 7
       }
     ]
@@ -448,9 +448,9 @@
     ]
   },
   "change_7d": {
-    "ao": 1.939,
-    "nao": 1.275,
-    "pna": -0.726
+    "ao": 0.989,
+    "nao": 1.185,
+    "pna": -1.196
   },
   "status": "success"
 }
