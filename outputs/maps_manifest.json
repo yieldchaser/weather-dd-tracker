@@ -83,6 +83,32 @@
     ],
     "AIGEFS": [
         {
+            "latest": "20270102_06",
+            "file": "AIGEFS_anom_20270102_06.gif",
+            "kind": "anom"
+        },
+        {
+            "latest": "20270102_06",
+            "file": "AIGEFS_shift_20270102_06_vs_20270102_00.gif",
+            "kind": "shift",
+            "previous": "20270102_00",
+            "hours": 6
+        },
+        {
+            "latest": "20270102_06",
+            "file": "AIGEFS_shift_20270102_06_vs_20270101_18.gif",
+            "kind": "shift",
+            "previous": "20270101_18",
+            "hours": 12
+        },
+        {
+            "latest": "20270102_06",
+            "file": "AIGEFS_shift_20270102_06_vs_20270101_06.gif",
+            "kind": "shift",
+            "previous": "20270101_06",
+            "hours": 24
+        },
+        {
             "latest": "20270102_00",
             "file": "AIGEFS_anom_20270102_00.gif",
             "kind": "anom"
@@ -110,11 +136,6 @@
         },
         {
             "latest": "20270101_18",
-            "file": "AIGEFS_anom_20270101_18.gif",
-            "kind": "anom"
-        },
-        {
-            "latest": "20270101_18",
             "file": "AIGEFS_shift_20270101_18_vs_20270101_06.gif",
             "kind": "shift",
             "previous": "20270101_06",
@@ -139,27 +160,6 @@
             "file": "AIGEFS_shift_20270101_06_vs_20270101_00.gif",
             "kind": "shift",
             "previous": "20270101_00",
-            "hours": 6
-        },
-        {
-            "latest": "20270101_06",
-            "file": "AIGEFS_shift_20270101_06_vs_20261231_18.gif",
-            "kind": "shift",
-            "previous": "20261231_18",
-            "hours": 12
-        },
-        {
-            "latest": "20270101_06",
-            "file": "AIGEFS_shift_20270101_06_vs_20261231_12.gif",
-            "kind": "shift",
-            "previous": "20261231_12",
-            "hours": 18
-        },
-        {
-            "latest": "20270101_00",
-            "file": "AIGEFS_shift_20270101_00_vs_20261231_18.gif",
-            "kind": "shift",
-            "previous": "20261231_18",
             "hours": 6
         }
     ],
