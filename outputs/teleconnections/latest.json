@@ -1,5 +1,5 @@
 {
-  "timestamp": "2027-01-02T11:27:27.568519Z",
+  "timestamp": "2027-01-02T12:10:45.160641Z",
   "ao": 0.294,
   "nao": 1.907,
   "pna": 0.014,
@@ -8,13 +8,17 @@
   "as_of": {
     "AO": "2026-12-30",
     "NAO": "2026-12-30",
-    "PNA": "2026-12-30"
+    "PNA": "2026-12-30",
+    "EPO": "2026-03-17"
   },
-  "stale_indices": [],
+  "stale_indices": [
+    "EPO"
+  ],
   "sources": {
     "AO": "NOAA",
     "NAO": "NOAA",
-    "PNA": "NOAA"
+    "PNA": "NOAA",
+    "EPO": "NOAA"
   },
   "analogs": [
     {
@@ -450,7 +454,8 @@
   "change_7d": {
     "ao": -0.207,
     "nao": 1.144,
-    "pna": -1.191
+    "pna": -1.191,
+    "epo": null
   },
   "status": "success"
 }
